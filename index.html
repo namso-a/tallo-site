@@ -123,17 +123,6 @@
   .kom-hoved .ingress { margin-top: 12px; max-width: 560px; text-wrap: balance; }
   .kom-gitter { display: grid; grid-template-columns: minmax(0, 620px); justify-content: center; gap: 14px; margin-top: 56px; padding: 0 32px; }
   .tilmeld { padding: 40px 40px 36px; border-radius: 24px; background: #fff; box-shadow: inset 0 0 0 1px var(--lineal), 0 30px 60px -40px rgba(22,20,29,.35); }
-  .trinliste { position: relative; list-style: none; margin: 0; padding: 0; }
-  .trinliste::before, .trinliste::after { content: ""; position: absolute; left: 17px; top: 20px; bottom: 40px; width: 2px; border-radius: 2px; background: #eeedf3; }
-  .trinliste::after { background: var(--blaa); transform: scaleY(var(--fyld, 0)); transform-origin: top; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-  .trin { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 18px; padding-bottom: 30px; }
-  .trin:last-child { padding-bottom: 0; }
-  .nr { position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px var(--lineal); font-size: 15px; font-weight: 600; color: var(--daempet); transition: background .3s, color .3s, box-shadow .3s; }
-  .nr::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: var(--blaa); color: #fff; font-size: 16px; transform: scale(0); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
-  .trin.klar .nr::after { transform: scale(1); }
-  .trin label, .trin .lbl { display: block; padding-top: 6px; font-size: 17px; font-weight: 560; }
-  .trin input[type="text"], .trin input[type="email"] { display: block; width: 100%; height: 50px; margin-top: 10px; padding: 0 16px; border: 0; border-radius: 12px; background: #f5f4f8; box-shadow: inset 0 0 0 1px var(--lineal); font: inherit; font-size: 17px; color: var(--blaek); transition: box-shadow .2s, background .2s; }
-  .trin input:focus { outline: none; background: #fff; box-shadow: inset 0 0 0 2px #4b3aa6; }
   .hjaelp { margin-top: 8px; font-size: 14px; color: var(--daempet); }
   .manuel { margin-top: 12px; font-size: 15px !important; font-weight: 500 !important; }
   .firma { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--lineal); animation: ind .45s cubic-bezier(.2,.7,.2,1) both; }
@@ -143,18 +132,21 @@
   .firma b { display: block; font-size: 16px; font-weight: 560; }
   .firma small { display: block; font-size: 14px; color: var(--daempet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   @keyframes ind { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-  .pakkevalg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .felter { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .felter input { display: block; width: 100%; height: 54px; padding: 0 16px; border: 0; border-radius: 12px; background: #f5f4f8; box-shadow: inset 0 0 0 1px var(--lineal); font: inherit; font-size: 17px; color: var(--blaek); transition: box-shadow .2s, background .2s; }
+  .felter input:focus { outline: none; background: #fff; box-shadow: inset 0 0 0 2px #4b3aa6; }
+  .pakkevalg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; padding: 4px; border-radius: 14px; background: #f5f4f8; }
   .pakkevalg label { position: relative; display: flex; padding: 0; cursor: pointer; }  /* kasserne lige høje */
   .pakkevalg input { position: absolute; opacity: 0; }
-  .pakkevalg span { flex: 1; display: block; padding: 14px 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--lineal); font-size: 16px; font-weight: 560; transition: box-shadow .2s, background .2s; }
+  .pakkevalg span { flex: 1; display: block; padding: 10px 12px; border-radius: 10px; font-size: 15px; text-align: center; color: var(--daempet); transition: box-shadow .2s, background .2s, color .2s; }
+  .pakkevalg b { font-weight: 560; color: var(--blaek); margin-right: 4px; }
+  .send-knap { display: block; width: 100%; height: 54px; margin-top: 16px; border: 0; font: inherit; font-size: 17px; cursor: pointer; }
+  .send-knap:disabled { opacity: .6; cursor: default; }
   .pakkevalg small { display: block; font-size: 14px; font-weight: 400; color: var(--daempet); }
-  .pakkevalg input:checked + span { background: #efedfb; box-shadow: inset 0 0 0 2px #4b3aa6; }
+  .pakkevalg input:checked + span { background: #fff; color: var(--blaek); box-shadow: 0 1px 3px rgba(22,20,29,.12), inset 0 0 0 1.5px #4b3aa6; }
   .pakkevalg input:focus-visible + span { outline: 2px solid #4b3aa6; outline-offset: 2px; }
-  .send { display: flex; align-items: center; gap: 16px; margin-top: 34px; padding-left: 54px; }
-  .send .pille { flex: none; height: 48px; padding: 0 26px; font-size: 16px; border: 0; cursor: pointer; font-family: inherit; }
-  .send .pille:disabled { opacity: .6; cursor: default; }
-  .formular-status { min-height: 1.4em; font-size: 14px; }
-  .formular-note { margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--daempet); }
+  .formular-status { min-height: 1.4em; margin-top: 10px; font-size: 14px; text-align: center; }
+  .formular-note { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--daempet); text-align: center; }
   .formular-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .formular-status.ok { color: var(--blaa); }
   .formular-status.fejl { color: #c4321c; }
@@ -188,11 +180,9 @@
     .kom { padding: 120px 0 80px; }
     .kom-gitter { grid-template-columns: minmax(0, 1fr); margin-top: 36px; padding: 0 12px; }
     .tilmeld { padding: 26px 18px 24px; }
-    .trin { gap: 14px; grid-template-columns: 32px 1fr; }
-    .nr { width: 32px; height: 32px; }
-    .trinliste::before, .trinliste::after { left: 15px; }
-    .pakkevalg { grid-template-columns: 1fr; }
-    .send { padding-left: 0; flex-wrap: wrap; }
+    .felter { grid-template-columns: 1fr; }
+    .pakkevalg span { font-size: 14px; padding: 9px 8px; }
+    .pakkevalg b { display: block; margin: 0; }
   }
   /* Korte telefoner: mindre tekst i toppen og i produktafsnittet, så foto, tekst og panel kan være der */
   @media (max-width: 899px) and (max-height: 720px) {
@@ -526,37 +516,19 @@
     <div class="kom-gitter">
       <form class="tilmeld" id="tilmeld" data-ok-bogholder="Tak. Mohammed skriver til dig inden for en hverdag." data-ok-selv="Tak. Du er skrevet op, og vi skriver til dig, den dag Gør det selv med AI åbner." action="https://nznqjlrknpbnfzizxnkr.supabase.co/functions/v1/tilmelding" method="post">
         <input type="checkbox" name="botcheck" class="faelde" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <ol class="trinliste" id="trinliste">
-          <li class="trin" data-trin="virksomhed">
-            <span class="nr" aria-hidden="true">1</span>
-            <div>
-              <label for="virksomhed">Din virksomhed</label>
-              <input id="virksomhed" enterkeyhint="next" name="virksomhed" type="text" autocomplete="organization" placeholder="Virksomhedens navn" required>
-            </div>
-          </li>
-          <li class="trin" data-trin="mail">
-            <span class="nr" aria-hidden="true">2</span>
-            <div>
-              <label for="mail">Din mail</label>
-              <input id="mail" enterkeyhint="send" name="email" type="email" autocomplete="email" placeholder="dig@firma.dk" required>
-            </div>
-          </li>
-          <li class="trin" data-trin="pakke">
-            <span class="nr" aria-hidden="true">3</span>
-            <div>
-              <span class="lbl" id="pakkeLbl">Vælg pakke</span>
-              <div class="pakkevalg" role="radiogroup" aria-labelledby="pakkeLbl">
-                <label><input type="radio" name="pakke" value="selv" data-pakke="selv"><span>Gør det selv med AI<small>500 kr. om måneden</small></span></label>
-                <label><input type="radio" name="pakke" value="bogholder" data-pakke="bogholder" checked><span>Med revisor<small>1.000 kr. om måneden</small></span></label>
-              </div>
-            </div>
-          </li>
-        </ol>
-        <div class="send">
-          <button class="pille farve" type="submit" data-bogholder="Bliv fri for regnskab" data-selv="Skriv mig op">Bliv fri for regnskab</button>
-          <p class="formular-status" role="status" aria-live="polite"></p>
-          <p class="formular-note">Sådan bruger vi dine oplysninger: <a href="/privatliv/">privatlivspolitikken</a>.</p>
+        <div class="felter">
+          <label class="sr" for="virksomhed">Virksomhedens navn</label>
+          <input id="virksomhed" enterkeyhint="next" name="virksomhed" type="text" autocomplete="organization" placeholder="Virksomhedens navn" required>
+          <label class="sr" for="mail">Din mail</label>
+          <input id="mail" enterkeyhint="send" name="email" type="email" autocomplete="email" placeholder="Din mail" required>
         </div>
+        <div class="pakkevalg" role="radiogroup" aria-label="Pakke">
+          <label><input type="radio" name="pakke" value="bogholder" data-pakke="bogholder" checked><span><b>Med revisor</b> 1.000 kr./md.</span></label>
+          <label><input type="radio" name="pakke" value="selv" data-pakke="selv"><span><b>Gør det selv med AI</b> 500 kr./md.</span></label>
+        </div>
+        <button class="pille farve send-knap" type="submit" data-bogholder="Bliv fri for regnskab" data-selv="Skriv mig op">Bliv fri for regnskab</button>
+        <p class="formular-status" role="status" aria-live="polite"></p>
+        <p class="formular-note"><span id="noteTekst" data-bogholder="Mohammed skriver til dig inden for en hverdag." data-selv="Vi skriver til dig, den dag det åbner.">Mohammed skriver til dig inden for en hverdag.</span> <a href="/privatliv/">Privatlivspolitik</a></p>
       </form>
 
       <aside class="snak">
@@ -633,31 +605,21 @@
 
 <script>
 (() => {
-  // Tilmeldingen: flueben pr. trin og afsendelse til vores egen funktion i Supabase (EU).
+  // Tilmeldingen: to felter, pakken og afsendelse til vores egen funktion i Supabase (EU). Trinene udgik 29. nov 2026.
   // Kun virksomhedens navn, mail og pakke; CVR-feltet udgik 30. okt 2026 (Othman: formularen skal være enklere).
   const tilmeld = document.getElementById("tilmeld");
   const mailFelt = document.getElementById("mail");
   const virksomhed = document.getElementById("virksomhed");
-  function opdaterTrin() {
-    const virksomhedOk = virksomhed.value.trim().length > 1;
-    const mailOk = mailFelt.value.trim() !== "" && mailFelt.checkValidity();
-    const pakkeOk = !!tilmeld.querySelector('input[name="pakke"]:checked');
-    const klar = { virksomhed: virksomhedOk, mail: mailOk, pakke: pakkeOk };
-    tilmeld.querySelectorAll(".trin").forEach((li) => li.classList.toggle("klar", klar[li.dataset.trin]));
-    // Stregen fyldes til det sidste sammenhængende trin, der er klaret
-    document.getElementById("trinliste").style.setProperty("--fyld", virksomhedOk ? (mailOk ? 1 : .5) : 0);
-  }
-  tilmeld.addEventListener("input", opdaterTrin);
-  tilmeld.addEventListener("change", opdaterTrin);
   // Knappen følger pakken: Med revisor er åben ("Bliv fri for regnskab"), Gør det selv med AI er venteliste ("Skriv mig op").
   // /?pakke=selv#kom (fra 500-pakken og /appen) vælger ventelisten på forhånd.
   const sendKnap = tilmeld.querySelector('button[type="submit"]');
   const pakkeNu = () => (tilmeld.querySelector('input[name="pakke"]:checked') || {}).value || "bogholder";
-  const opdaterKnap = () => { sendKnap.textContent = sendKnap.dataset[pakkeNu()]; };
+  const noteTekst = document.getElementById("noteTekst");
+  const opdaterKnap = () => { sendKnap.textContent = sendKnap.dataset[pakkeNu()]; noteTekst.textContent = noteTekst.dataset[pakkeNu()]; };
   const forvalgt = new URLSearchParams(location.search).get("pakke");
   if (forvalgt === "selv" || forvalgt === "bogholder") tilmeld.querySelector(`input[name="pakke"][value="${forvalgt}"]`).checked = true;
   tilmeld.addEventListener("change", opdaterKnap);
-  opdaterTrin(); opdaterKnap();
+  opdaterKnap();
 
   // Tilmeldingen gemmes i vores egen database i EU (funktionen tilmelding i system/supabase/functions).
   // Spam: en usynlig fælde (botcheck) og et tidstjek her; funktionen tjekker desuden afsender, fælde og et loft.
@@ -689,7 +651,7 @@
       const json = await svar.json();
       if (!json.ok) throw new Error(json.fejl || "fejl");
       const ok = pakkeNu() === "selv" ? tilmeld.dataset.okSelv : tilmeld.dataset.okBogholder;
-      tilmeld.reset(); opdaterTrin(); opdaterKnap();
+      tilmeld.reset(); opdaterKnap();
       status.className = "formular-status ok";
       status.textContent = ok;
     } catch {
