@@ -117,7 +117,7 @@
   .os h2 { font-size: var(--t-h2); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
   .os .ingress { margin-top: 12px; }
   /* Tilmeldingen: tre trin i et kort i appens stil; hvert trin får et flueben, og stregen mellem dem fyldes */
-  .kom { padding: 180px 0 120px; }
+  .kom { padding: 260px 0 220px; }
   .kom-hoved { text-align: center; padding: 0 24px; }
   .kom-hoved h2 { font-size: var(--t-h2); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
   .kom-hoved .ingress { margin-top: 12px; max-width: 560px; text-wrap: balance; }
@@ -135,16 +135,16 @@
   .formular-status.fejl { color: #c4321c; }
   .faelde { position: absolute; left: -9999px; }
   /* Tilmeldingen (29. nov 2026): kun mailen i én pille; pakken er en sætning med et link; pillen bliver til en tak */
-  .tilmeld { text-align: center; }  /* ingen ramme om formularen; pillen er rammen */
+  .tilmeld { text-align: center; padding-bottom: 28px; }  /* ingen ramme om formularen; pillen er rammen */
   .mail-linje { display: flex; align-items: center; gap: 6px; height: 64px; padding: 6px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #dcd9e6, 0 18px 40px -22px rgba(75,58,166,.45); transition: box-shadow .25s, opacity .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
   .mail-linje:focus-within { box-shadow: inset 0 0 0 1.5px var(--blaa), 0 0 0 5px rgba(75,58,166,.1), 0 18px 40px -22px rgba(75,58,166,.45); }
   .mail-linje input { flex: 1; min-width: 0; height: 100%; padding: 0 8px 0 20px; border: 0; background: none; font: inherit; font-size: 17px; color: var(--blaek); outline: none; }
   .mail-linje input::placeholder { color: #8a8796; }
-  .send-knap { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px 0 24px; border: 0; border-radius: 999px; background: var(--blaa); color: #fff; font: inherit; font-size: 16px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .18s, transform .18s; }
+  .send-knap { flex: none; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 999px; background: var(--blaa); color: #fff; font: inherit; font-size: 16px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .18s, transform .18s; }
   .send-knap:hover { background: #3a2e88; }
   .send-knap:active { transform: scale(.97); }
   .send-knap svg { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
-  .send-knap:hover svg { transform: translateX(3px); }
+  .send-knap:hover svg { transform: translateX(2px); }
   .send-knap:disabled { opacity: .6; cursor: default; }
   .pakkelinje { margin-top: 18px; font-size: 15px; color: var(--daempet); text-wrap: balance; }
   .pakkelinje b { font-weight: 560; color: var(--blaek); }
@@ -153,9 +153,7 @@
   .pakke-link:hover { text-decoration-color: currentColor; }
   .formular-status { min-height: 0; font-size: 14px; }
   .formular-status:not(:empty) { margin-top: 12px; }
-  .formular-note { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--daempet); }
-  .formular-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-  .tilmeld.sendt .mail-linje, .tilmeld.sendt .pakkelinje, .tilmeld.sendt .formular-note { display: none; }
+  .tilmeld.sendt .mail-linje, .tilmeld.sendt .pakkelinje { display: none; }
   .tilmeld.sendt .formular-status { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; margin: 0; padding: 12px 24px; border-radius: 999px; background: var(--blaa-svag); color: #2e2563; font-size: 16px; font-weight: 500; text-align: left; text-wrap: balance; animation: tak-ind .5s cubic-bezier(.2,.7,.2,1) both; }
   .tilmeld.sendt .formular-status::before { content: ""; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--blaa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
   @keyframes tak-ind { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
@@ -186,14 +184,12 @@
     .fk-tal { font-size: 36px; }
     .os { padding-top: 120px; }
     .os h2 { padding: 0 20px; }
-    .kom { padding: 120px 0 80px; }
+    .kom { padding: 170px 0 140px; }
     .kom-gitter { grid-template-columns: minmax(0, 1fr); margin-top: 36px; padding: 0 12px; }
     .kom-gitter { padding: 0 16px; }
-    .mail-linje { flex-direction: column; align-items: stretch; height: auto; gap: 10px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
-    .mail-linje:focus-within { box-shadow: none; }
-    .mail-linje input { flex: none; height: 56px; padding: 0 20px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #dcd9e6, 0 14px 32px -20px rgba(75,58,166,.4); transition: box-shadow .25s; }
-    .mail-linje input:focus { box-shadow: inset 0 0 0 1.5px var(--blaa), 0 0 0 4px rgba(75,58,166,.1); }
-    .send-knap { justify-content: center; height: 56px; }
+    .mail-linje { height: 60px; }
+    .mail-linje input { padding-left: 18px; }
+    .send-knap { width: 48px; height: 48px; }
     .tilmeld.sendt .formular-status { border-radius: 20px; }
   }
   /* Korte telefoner: mindre tekst i toppen og i produktafsnittet, så foto, tekst og panel kan være der */
@@ -531,7 +527,7 @@
         <div class="mail-linje">
           <label class="sr" for="mail">Din mail</label>
           <input id="mail" enterkeyhint="send" name="email" type="email" autocomplete="email" placeholder="Din mail" required>
-          <button class="send-knap" type="submit" data-bogholder="Bliv fri for regnskab" data-selv="Skriv mig op"><span>Bliv fri for regnskab</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="send-knap" type="submit" aria-label="Bliv fri for regnskab" data-bogholder="Bliv fri for regnskab" data-selv="Skriv mig op"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <fieldset class="sr">
           <legend>Pakke</legend>
@@ -540,7 +536,6 @@
         </fieldset>
         <p class="pakkelinje"><b id="pakkeNavn" data-bogholder="Med revisor" data-selv="Gør det selv med AI">Med revisor</b> <span id="pakkePris" data-bogholder="1.000 kr. om måneden, fast." data-selv="500 kr. om måneden. Åbner senere.">1.000 kr. om måneden, fast.</span> <button type="button" class="pakke-link" id="pakkeLink" data-bogholder="Hellere bogføre selv?" data-selv="Hellere at vi bogfører?">Hellere bogføre selv?</button></p>
         <p class="formular-status" role="status" aria-live="polite"></p>
-        <p class="formular-note"><span id="noteTekst" data-bogholder="Mohammed skriver til dig inden for en hverdag." data-selv="Vi skriver til dig, den dag det åbner.">Mohammed skriver til dig inden for en hverdag.</span> <a href="/privatliv/">Privatlivspolitik</a></p>
       </form>
 
       <aside class="snak">
@@ -626,9 +621,9 @@
   // Pakken er skjulte radioknapper; sætningen under feltet viser den valgte, og linket skifter (29. nov 2026).
   const sendKnap = tilmeld.querySelector('button[type="submit"]');
   const pakkeNu = () => (tilmeld.querySelector('input[name="pakke"]:checked') || {}).value || "bogholder";
-  const foelger = ["noteTekst", "pakkeNavn", "pakkePris", "pakkeLink"].map((id) => document.getElementById(id));
+  const foelger = ["pakkeNavn", "pakkePris", "pakkeLink"].map((id) => document.getElementById(id));
   const opdaterKnap = () => {
-    sendKnap.firstElementChild.textContent = sendKnap.dataset[pakkeNu()];
+    sendKnap.setAttribute("aria-label", sendKnap.dataset[pakkeNu()]);
     foelger.forEach((el) => { el.textContent = el.dataset[pakkeNu()]; });
   };
   document.getElementById("pakkeLink").addEventListener("click", () => {
