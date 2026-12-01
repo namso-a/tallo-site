@@ -63,7 +63,7 @@ def strukturerede_data():
                                        "unitText": "MON", "valueAddedTaxIncluded": False}}
     data = {"@context": "https://schema.org", "@graph": [
         {"@type": "AccountingService", "@id": f"{DOMAENE}/#tallo", "name": "Tallo", "url": f"{DOMAENE}/",
-         "image": f"{DOMAENE}/og.png", "logo": f"{DOMAENE}/favicon-192.png", "vatID": f"DK{UDBYDER_CVR}", "telephone": TELEFON_LD,
+         "image": f"{DOMAENE}/og.png", "logo": f"{DOMAENE}/favicon-192.png", "vatID": f"DK{UDBYDER_CVR}",
          "description": "Revisor og bogføring til fast pris for enkeltmandsvirksomheder og ApS.",
          "address": {"@type": "PostalAddress", "postalCode": "8260",
                      "addressLocality": "Viby J", "addressCountry": "DK"},
@@ -83,8 +83,7 @@ FORRANG_FORSIDE = """
 
 
 # Mohammeds nummer (Othman 8. nov 2026): han tager den første snak
-TELEFON, TELEFON_LD = "42 16 05 09", "+4542160509"
-RING = f'<a href="tel:{TELEFON_LD}">{TELEFON.replace(" ", "&nbsp;")}</a>'
+# Telefonnummeret er fjernet fra hele siden (Othman 1. dec 2026); kontakt er mail og formularen.
 
 
 def hoved(titel, beskrivelse, sti):
@@ -139,7 +138,7 @@ def menu(aktiv=None):
 {store}
   </ul>
   <a class="pille farve" href="/#kom">Bliv fri for regnskab</a>
-  <p class="lille">Eller ring på {RING} eller skriv til <a data-u="kontakt" data-d="tallo.dk" href="#">kontakt (at) tallo.dk</a></p>
+  <p class="lille">Eller skriv til <a data-u="kontakt" data-d="tallo.dk" href="#">kontakt (at) tallo.dk</a></p>
 </div>"""
 
 
@@ -166,7 +165,6 @@ def fod():
     <div>
       <span class="titel">Kontakt</span>
       <ul>
-        <li>{RING}</li>
         <li><a data-u="kontakt" data-d="tallo.dk" href="#">kontakt (at) tallo.dk</a></li>
         <!-- Gadeadressen står kun i handelsbetingelser, privatlivspolitik og databehandleraftale (Othman 8. nov 2026; e-handelsloven § 7) -->
         <li><span>Viby J</span></li>
