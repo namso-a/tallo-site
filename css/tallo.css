@@ -256,6 +256,10 @@ html.glid .nav.fast { background: var(--bund, var(--flade)); box-shadow: 0 1px 0
 .region.top { padding: calc(var(--nav) + 56px) 0 24px; }
 /* 404: kort side, så den får luft ned til footeren */
 .region.top.ikke-fundet { min-height: 62vh; padding-bottom: 120px; }
+/* Sidste afsnit med farve glider over i footerens hvid (Othman 26. dec 2026: /om-os ramte footeren uden overgang) */
+.region.udtoning { position: relative; isolation: isolate; padding-bottom: 220px; }
+.region.udtoning::after { content: ""; position: absolute; inset: auto 0 0; height: 200px; z-index: -1; background: linear-gradient(to bottom, rgba(255,255,255,0), var(--flade)); pointer-events: none; }
+main:has(> .region.udtoning:last-child) + .fod { border-top-color: transparent; }
 /* Farven glider med rullet (B): js/tallo.js sætter html.glid og --bund ud fra afsnittenes data-tone; uden JS har
    hvert afsnit sin tone som flade. Sidste afsnit er papir, så footeren står som på forsiden (Othman 16. okt 2026). */
 html.glid body { background: var(--bund, var(--flade)); }
@@ -812,9 +816,9 @@ h1, .side-top h1, .udsagn h2 { font-size: var(--t-h1); font-weight: 500; line-he
 .stortal { display: grid; grid-template-columns: 1fr 1px 1fr; width: min(1040px, calc(100% - 40px)); margin: 52px auto 0; }
 .stortal-skille { background: var(--lineal); }
 .stortal-side { padding: 8px 32px 0; transition: opacity .35s var(--let, ease-out); }
-.stortal-tal { margin-top: 2px; font-size: clamp(72px, 9vw, 128px); font-weight: 500; line-height: 1.25; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--blaek); }
+.stortal-tal { margin-top: 2px; font-size: clamp(72px, 6.5vw, 96px); font-weight: 500; line-height: 1.25; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--blaek); }
 .stortal-side.anb .stortal-tal { color: var(--blaa); }
-.stortal-kr { margin-left: .14em; font-size: .3em; font-weight: 500; letter-spacing: 0; }
+.stortal-kr { margin-left: .32em; font-size: .3em; font-weight: 500; letter-spacing: 0; }
 .stortal-md { margin-top: 4px; font-size: 15px; color: var(--daempet); }
 /* Hvad er åbent (9. nov 2026): Med revisor starter i dag, Gør det selv med AI har venteliste */
 .stortal-status { margin: 0 0 12px; }
