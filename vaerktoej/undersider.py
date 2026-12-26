@@ -231,15 +231,15 @@ def pakkeblok(overskrift=True, taet=False):
           <p class="sr">{navn}</p>
           <p class="stortal-status">{status}</p>
           <p class="stortal-saet">{saet}</p>
-          <p class="stortal-tal" data-tael="{tal}">{vist}</p>
-          <p class="stortal-md">kr. om måneden plus moms</p>
+          <p class="stortal-tal"><span data-tael="{tal}">{vist}</span><span class="stortal-kr">kr.</span></p>
+          <p class="stortal-md">om måneden plus moms</p>
           <div class="stortal-detaljer"><ul>{li}</ul></div>
         </div>"""
-    venstre = side("Gør det selv med AI", 500, "500", "AI'en hjælper. Du bogfører.", ["Du godkender med ét tryk", "AI'en finder konto og moms",
-                   "Momsen og fristen i god tid", "Skift til revisor fra måned til måned"],
+    venstre = side("Gør det selv med AI", 500, "500", "AI'en hjælper. Du bogfører.", ["AI'en finder konto og moms", "Du godkender med ét tryk",
+                   "Skift til revisor fra måned til måned"],
                    status='<a class="status-link" href="/?pakke=selv#kom"><span class="app-pille graa">Åbner senere · skriv dig op</span></a>')
     hoejre = side("Med revisor", 1000, "1.000", "AI'en hjælper. Vi bogfører.", ["Du rører ikke bogføringen", "Vi indberetter momsen",
-                  "Din egen revisor at skrive til", "Overblik over salg, udgifter og overskud"], " anb",
+                  "Din egen revisor at skrive til"], " anb",
                   status='<span class="app-pille ok">Start i dag</span>')
     klisterlinje = ""  # linjen om kundens egen Claude/ChatGPT udgik med logoerne; Tallos figur hører ikke til der
     return f"""<section class="pakker{' taet' if taet else ''}" id="pakker">
@@ -318,11 +318,9 @@ JA, NEJ = '<span class="ja" role="img" aria-label="Med"></span>', '<span class="
 SAMMENLIGN = [
     ("Regninger og fakturaer kommer ind af sig selv", JA, JA),
     ("Ubegrænset antal bilag", JA, JA),
-    ("Du bogfører selv", JA, NEJ),
+    ("Overblik over salg, udgifter og overskud", JA, JA),
     ("Vi bogfører for dig", NEJ, JA),
     ("Vi indberetter momsen", NEJ, JA),
-    ("Overblik over salg, udgifter og overskud", JA, JA),
-    ("Spørg din egen Claude eller ChatGPT", JA, JA),
     ("Løn, årsregnskab og selvangivelse", "Tilkøb", "Tilkøb"),
 ]
 # Spørgsmål og svar: samme komponent tre steder, intet spørgsmål går igen (Othman 17. okt 2026). Forsiden har de
@@ -640,8 +638,7 @@ def om_os():
     </div>
   </div>
   </section>
-
-  """ + baand())
+  """)
 
 
 # ---------------------------------------------------------------------------------------------------- /privatliv
