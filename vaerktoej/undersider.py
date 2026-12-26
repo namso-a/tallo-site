@@ -292,6 +292,7 @@ def telefon(fil, alt):
 
 
 def side(sti, titel, beskrivelse, krop, ekstra_hoved=""):
+    krop = udton_slut(krop)
     return f"""<!doctype html>
 <html lang="da">
 <head>
@@ -452,6 +453,17 @@ def region(farve, indhold, ekstra=""):
     papir, så footeren og det store tallo-logo står i deres rigtige farve."""
     tone = TONER[farve.split()[0]]
     return f'<section class="region {farve}" data-tone="{tone}"{ekstra}>\n    {indhold}\n  </section>'
+
+
+def udton_slut(krop):
+    """Sidste afsnit er fersken og toner over i footerens hvid (Othman 26. dec 2026: "meget fed måde den orange slører
+    ind i footeren", på alle sider; erstatter reglen om, at sidste afsnit er papir). Kun når det sidste afsnit er et
+    almindeligt papirafsnit; juridiske sider og 404 er uændrede."""
+    papir = '<section class="region papir" data-tone="#ffffff">'
+    i = krop.rfind("<section ")
+    if i < 0 or not krop.startswith(papir, i):
+        return krop
+    return krop[:i] + f'<section class="region fersken udtoning" data-tone="{TONER["fersken"]}">' + krop[i + len(papir):]
 
 
 def fotoramme(navn, fokus, fokus_mobil):
