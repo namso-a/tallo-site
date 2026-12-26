@@ -292,7 +292,6 @@ def telefon(fil, alt):
 
 
 def side(sti, titel, beskrivelse, krop, ekstra_hoved=""):
-    krop = udton_slut(krop)
     return f"""<!doctype html>
 <html lang="da">
 <head>
@@ -450,20 +449,12 @@ def region(farve, indhold, ekstra=""):
     """Et afsnit i fuld bredde med sin tone (papir, hvid, lilla, fersken). Tonen står i data-tone, og
     js/tallo.js lader baggrunden glide fra tone til tone med rullet; uden JS har afsnittet tonen som flade.
     Regler (Othman 16. okt 2026): korte sider højst én tone ud over papir, lange højst to; sidste afsnit er altid
-    papir, så footeren og det store tallo-logo står i deres rigtige farve."""
+    papir, så footeren og det store tallo-logo står i deres rigtige farve. Farvede afsnit får `udtoning`."""
     tone = TONER[farve.split()[0]]
+    # Farvede afsnit toner ud i hvid forneden, som /om-os (Othman 26. dec 2026); farven glider ikke længere med rullet
+    if tone != "#ffffff" and "udtoning" not in farve:
+        farve += " udtoning"
     return f'<section class="region {farve}" data-tone="{tone}"{ekstra}>\n    {indhold}\n  </section>'
-
-
-def udton_slut(krop):
-    """Sidste afsnit er fersken og toner over i footerens hvid (Othman 26. dec 2026: "meget fed måde den orange slører
-    ind i footeren", på alle sider; erstatter reglen om, at sidste afsnit er papir). Kun når det sidste afsnit er et
-    almindeligt papirafsnit; juridiske sider og 404 er uændrede."""
-    papir = '<section class="region papir" data-tone="#ffffff">'
-    i = krop.rfind("<section ")
-    if i < 0 or not krop.startswith(papir, i):
-        return krop
-    return krop[:i] + f'<section class="region fersken udtoning" data-tone="{TONER["fersken"]}">' + krop[i + len(papir):]
 
 
 def fotoramme(navn, fokus, fokus_mobil):
@@ -624,7 +615,7 @@ def ai():
 
 # ---------------------------------------------------------------------------------------------------- /om-os
 def om_os():
-    return side("/om-os/", "Om os: Tallo", "Tallo er Othman og Mohammed. AI'en bærer det tunge læs, og en revisor kvalitetssikrer det.", """<section class="region fersken top udtoning" data-tone="#f8d9c4" data-detalje="linje">
+    return side("/om-os/", "Om os: Tallo", "Tallo er Othman og Mohammed. AI'en bærer det tunge læs, og en revisor kvalitetssikrer det.", """<section class="region fersken top udtoning slut" data-tone="#f8d9c4" data-detalje="linje">
   <div class="side-top">
     <h1>Tallo er Othman og Mohammed.</h1>
   </div>
