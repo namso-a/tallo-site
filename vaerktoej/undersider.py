@@ -615,7 +615,7 @@ def ai():
 
 # ---------------------------------------------------------------------------------------------------- /om-os
 def om_os():
-    return side("/om-os/", "Om os: Tallo", "Tallo er Othman og Mohammed. AI'en bærer det tunge læs, og en revisor kvalitetssikrer det.", """<section class="region fersken top udtoning slut" data-tone="#f8d9c4" data-detalje="linje">
+    return side("/om-os/", "Om os: Tallo", "Tallo er Othman og Mohammed. AI'en bærer det tunge læs, og en revisor kvalitetssikrer det.", """<section class="region fersken top udtoning" data-tone="#f8d9c4" data-detalje="linje">
   <div class="side-top">
     <h1>Tallo er Othman og Mohammed.</h1>
   </div>

@@ -256,13 +256,17 @@ html.glid .nav.fast { background: var(--bund, var(--flade)); box-shadow: 0 1px 0
 .region.top { padding: calc(var(--nav) + 56px) 0 24px; }
 /* 404: kort side, så den får luft ned til footeren */
 .region.top.ikke-fundet { min-height: 62vh; padding-bottom: 120px; }
-/* Farvede afsnit toner ud i hvid forneden (Othman 26. dec 2026: "meget fed måde den orange slører ind i footeren",
-   først på /om-os, så alle farver). Afsnittene har faste farver; kun menuen følger tonen med rullet (js/tallo.js, --bund).
-   Laget ligger bag indholdet (isolation + z-index -1). .slut: sidste afsnit, med luft til footeren. */
-.region.udtoning { position: relative; isolation: isolate; }
-.region.udtoning.slut { padding-bottom: 220px; }
-.region.udtoning::after { content: ""; position: absolute; inset: auto 0 0; height: min(220px, 70%); z-index: -1; background: linear-gradient(to bottom, rgba(255,255,255,0), var(--flade)); pointer-events: none; }
-main:has(> .region.udtoning:last-child) + .fod { border-top-color: transparent; }
+/* Farven øverst er et bånd med samme højde på alle sider, der toner ud i hvid (Othman 26. dec 2026: først udtoningen
+   på /om-os, så "hvor langt ned en farve er, er ikke ens på tværs af siderne"). Båndet ligger bag alt indhold på
+   <main> (z-index -1 uden egen stabel), så afsnittene er gennemsigtige; menuen følger båndets farve (js/tallo.js). */
+:root { --baand: 640px; --udtoning: 260px; }
+main { position: relative; }
+main:has(> .region.lilla.udtoning) { --tone: #cdc3ff; }
+main:has(> .region.fersken.udtoning) { --tone: #f8d9c4; }
+main:has(> .region.udtoning)::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--baand); z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, var(--tone) 0, var(--tone) calc(100% - var(--udtoning)), var(--flade)); }
+.region.udtoning, .region.papir, .region.hvid { background: transparent; }
+@media (max-width: 760px) { :root { --baand: 560px; --udtoning: 220px; } }
 /* Papir og fotos (C): ét foto pr. side i egen ramme, og det levende øjeblik på et hvidt kort over fotoets nederste kant */
 .fotoramme { width: min(1240px, calc(100% - 48px)); aspect-ratio: 2.2; margin: 0 auto; overflow: hidden; border-radius: 32px; }
 .side-top + .fotoramme { margin-top: 64px; }

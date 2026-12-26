@@ -90,7 +90,25 @@
   // Farven glider med rullet: hvert afsnit i <main> har en tone (data-tone, ellers papir). Inde i et afsnit står tonen
   // stille; nær grænsen blandes den med naboen. Følger kun rullet, så den kører også ved reduceret bevægelse.
   const afsnit = [...document.querySelectorAll("main > section")];
-  if (afsnit.some((a) => a.dataset.tone)) {
+  // Sider med farvebånd (26. dec 2026): menuen har båndets farve og toner ud sammen med det
+  const hoved = document.querySelector("main"), foer = hoved && getComputedStyle(hoved, "::before");
+  const baandTone = foer && foer.content !== "none" ? getComputedStyle(hoved).getPropertyValue("--tone").trim() : "";
+  if (baandTone) {
+    const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)), tone = rgb(baandTone);
+    let sidst = "", venter = false;
+    const tegn = () => {
+      venter = false;
+      const h = parseFloat(foer.height), ud = parseFloat(getComputedStyle(html).getPropertyValue("--udtoning")) || 240;
+      const t = Math.min(1, Math.max(0, (scrollY + 36 - (h - ud)) / ud));
+      const v = `rgb(${tone.map((x) => Math.round(x + (255 - x) * t)).join(",")})`;
+      if (v !== sidst) { html.style.setProperty("--bund", v); sidst = v; }
+    };
+    const bed = () => { if (!venter) { venter = true; requestAnimationFrame(tegn); } };
+    addEventListener("scroll", bed, { passive: true });
+    addEventListener("resize", bed);
+    tegn();
+    html.classList.add("glid");
+  } else if (afsnit.some((a) => a.dataset.tone)) {
     const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
     const toner = afsnit.map((a) => rgb(a.dataset.tone || "#ffffff"));
     const bland = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
