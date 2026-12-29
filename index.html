@@ -64,7 +64,6 @@
   .lag { position: absolute; left: 0; top: 0; }
   .lag img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .45s ease-out; }
   .lag img.vist { opacity: 1; }
-  .lag.m img.fokus { top: -30%; }
 
   /* Produktet: fire punkter til venstre, appen i panelet til højre */
   .produkt { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; }
@@ -367,8 +366,8 @@
           </div>
           <div class="lag m" id="lagM">
             <img data-s="overblik" class="vist" data-src="/billeder/app-mobil-2x.webp" alt="" width="780" height="1688">
-            <img data-s="foer" class="fokus" data-src="/billeder/app-mobil-transaktioner-2x.webp" alt="" width="780" height="1688">
-            <img data-s="efter" class="fokus" data-src="/billeder/app-mobil-transaktioner-bogfoert-2x.webp" alt="" width="780" height="1688">
+            <img data-s="foer" data-src="/billeder/app-mobil-transaktioner-2x.webp" alt="" width="780" height="1688">
+            <img data-s="efter" data-src="/billeder/app-mobil-transaktioner-bogfoert-2x.webp" alt="" width="780" height="1688">
             <img data-s="moms" data-src="/billeder/app-mobil-moms-2x.webp" alt="" width="780" height="1688">
           </div>
           <span class="daemp"></span>
@@ -797,7 +796,8 @@
       produkt.style.width = tekstW + "px";
       const py = Math.max(Math.round(vh * .26), tekstY + hoejesteTekst() + 24);
       const pw = Math.min(vw - 32, 520);
-      panel = { x: Math.round((vw - pw) / 2), y: py, w: pw, h: vh - py + 60 };
+      // Aldrig højere end app-billedet, så menulinjen i bunden af appen ikke står midt i panelet med tom flade under
+      panel = { x: Math.round((vw - pw) / 2), y: py, w: pw, h: Math.min(vh - py + 60, pw * APP.m.h / APP.m.w) };
       sc = pw / APP.m.w;
     } else {
       const px = Math.round(vw * .522), ph = Math.min(650, vh * .74);
