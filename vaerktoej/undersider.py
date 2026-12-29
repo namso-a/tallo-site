@@ -235,10 +235,10 @@ def pakkeblok(overskrift=True, taet=False):
           <p class="stortal-md">om måneden plus moms</p>
           <div class="stortal-detaljer"><ul>{li}</ul></div>
         </div>"""
-    venstre = side("Gør det selv med AI", 500, "500", "AI'en hjælper. Du bogfører.", ["AI'en finder konto og moms", "Du godkender med ét tryk",
+    venstre = side("Gør det selv med AI", 500, "500", "Du bogfører.", ["AI'en finder konto og moms", "Du godkender med ét tryk",
                    "Skift til revisor fra måned til måned"],
                    status='<a class="status-link" href="/?pakke=selv#kom"><span class="app-pille graa">Åbner senere · skriv dig op</span></a>')
-    hoejre = side("Med revisor", 1000, "1.000", "AI'en hjælper. Vi bogfører.", ["Du rører ikke bogføringen", "Vi indberetter momsen",
+    hoejre = side("Med revisor", 1000, "1.000", "Vi bogfører.", ["Du rører ikke bogføringen", "Vi indberetter momsen",
                   "Din egen revisor at skrive til"], " anb",
                   status='<span class="app-pille ok">Start i dag</span>')
     klisterlinje = ""  # linjen om kundens egen Claude/ChatGPT udgik med logoerne; Tallos figur hører ikke til der
