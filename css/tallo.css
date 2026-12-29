@@ -119,7 +119,7 @@ html.glid .nav.fast { background: var(--bund, var(--flade)); box-shadow: 0 1px 0
 .person:nth-child(2) .foto-kort { --skaev: 2deg; }
 .foto-kort img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; }
 .person:hover .foto-kort { transform: rotate(0deg) translateY(-6px); box-shadow: 0 40px 70px -34px rgba(22,20,29,.45); }
-.person h3 { margin: 40px 0 0; font-size: 22px; font-weight: 560; letter-spacing: -.01em; }
+.person h2 { margin: 40px 0 0; font-size: 22px; font-weight: 560; letter-spacing: -.01em; }
 .person .rolle { margin-top: 2px; font-size: 15px; font-weight: 500; color: var(--blaa); }
 .person p.om { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--daempet); text-wrap: pretty; }
 .js-vis .person .foto-kort { opacity: 0; transform: rotate(calc(var(--skaev) * 3)) translateY(40px); }
@@ -135,6 +135,7 @@ html.glid .nav.fast { background: var(--bund, var(--flade)); box-shadow: 0 1px 0
 .fod-indre li a, .fod-indre li span { display: inline-flex; align-items: center; min-height: 36px; min-width: 44px; }
 .fod-indre a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .fod .titel { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--daempet); }
+.kaempe::before { content: attr(data-ord); }
 .kaempe { pointer-events: none; margin: 48px 0 -0.24em; font-size: clamp(120px, 27vw, 420px); font-weight: 700; line-height: .9; letter-spacing: -.06em; text-align: center; color: #e5e1f6; user-select: none; }
 
 /* Undersider: top, afsnit med tekst og billede på skift, tabel, spørgsmål, bånd med "Kom i gang" */
@@ -765,7 +766,7 @@ html.stille .d-svg, html.stille .d-maerke { transition: none; }
 h1, .side-top h1, .udsagn h2 { font-size: var(--t-h1); font-weight: 500; line-height: 1.08; letter-spacing: -.025em; color: var(--blaek); }
 .felt h2, .afsnit-hoved h2, .baand h2, .raek-tekst h2, .faq h2, .region-hoved h2, .lp h2, .ts-tekst h2, .laes-tekst h2,
 .regner h2, .bb-tekst h2, .udsagn.rolig h2 { font-size: var(--t-h2); font-weight: 500; line-height: 1.12; letter-spacing: -.02em; color: var(--blaek); }
-.pakke h3, .person h3, .gk h3, .skridt h3, .snak h3 { font-size: var(--t-h3); font-weight: 560; letter-spacing: -.01em; }
+.pakke h3, .person h2, .gk h3, .skridt h3, .snak h3 { font-size: var(--t-h3); font-weight: 560; letter-spacing: -.01em; }
 .spoergsmaal summary { font-size: 18px; }
 .ingress, .felt .ingress, .baand .ingress, .udsagn p { font-size: var(--t-ingres); color: var(--blaek); }
 .region-hoved p, .region.lilla .region-hoved p, .gk p, .ts-tekst p, .laes-tekst p, .person .om, .spoergsmaal .svar p,
@@ -834,7 +835,7 @@ h1, .side-top h1, .udsagn h2 { font-size: var(--t-h1); font-weight: 500; line-he
 @media (hover: hover) and (pointer: fine) {
   .stortal:hover .stortal-side:not(:hover) { opacity: .42; }
   /* Linjerne står dæmpede og bliver tydelige, når musen er på siden, også ved tallet (Othman 26. okt 2026) */
-  .stortal-detaljer li { opacity: .35; transition: opacity .3s var(--let, ease-out); }
+  .stortal-detaljer li { opacity: .62; transition: opacity .3s var(--let, ease-out); }
   .stortal-side:hover .stortal-detaljer li { opacity: 1; }
   .stortal-side:hover .stortal-detaljer li:nth-child(2) { transition-delay: .04s; }
   .stortal-side:hover .stortal-detaljer li:nth-child(3) { transition-delay: .08s; }

@@ -175,7 +175,7 @@ def fod():
       </ul>
     </div>
   </div>
-  <div class="kaempe" aria-hidden="true">tallo</div>
+  <div class="kaempe" aria-hidden="true" data-ord="tallo"></div>
 </footer>"""
 
 
@@ -478,7 +478,7 @@ def appen():
           <a class="pille hvid" href="/#kom" data-book>Hellere en snak?</a>
         </div>
       </div>
-      <figure class="top-foto"><img src="/billeder/appen-top.webp" srcset="/billeder/appen-top-1000.webp 1000w, /billeder/appen-top-1400.webp 1400w, /billeder/appen-top.webp 2000w" sizes="(max-width: 899px) 100vw, 640px" alt="En hånd, der holder en telefon med Tallos app, i en lille forretning" width="2000" height="1334"></figure>
+      <figure class="top-foto"><img src="/billeder/appen-top.webp" srcset="/billeder/appen-top-1000.webp 1000w, /billeder/appen-top-1400.webp 1400w, /billeder/appen-top.webp 2000w" sizes="(max-width: 899px) 100vw, 640px" alt="En hånd, der holder en telefon med Tallos app, i en lille forretning" width="2000" height="1334" fetchpriority="high"></figure>
     </div>"""
     TRIN = [
         ("overblik", "Du ved, hvor du står", "Overskud i år, hvad du har på kontoen, og hvad kunderne skylder dig."),
@@ -547,7 +547,7 @@ def ai():
         </div>
         <div class="laes-papir">
           <div class="ark">
-            <img src="/billeder/ai-kvittering.webp" alt="Kvittering fra Bagergrossisten A/S på 1.500 kr. med 300 kr. i moms, 14. oktober 2026" width="540" height="950">
+            <img src="/billeder/ai-kvittering.webp" alt="Kvittering fra Bagergrossisten A/S på 1.500 kr. med 300 kr. i moms, 14. oktober 2026" width="540" height="950" fetchpriority="high">
 {felter}
             <span class="laes-linje" aria-hidden="true"></span>
           </div>
@@ -626,7 +626,7 @@ def om_os():
         <div class="ramme">
           <div class="foto-kort"><img src="/billeder/mohammed.webp" alt="Mohammed Chahrour" width="400" height="400"></div>
         </div>
-        <h3>Mohammed Chahrour</h3>
+        <h2>Mohammed Chahrour</h2>
         <p class="rolle">Kunder og aftaler</p>
         <p class="om">Mohammed er ved at afslutte sin kandidatgrad i jura. Han tager den første snak med dig og sørger for aftalerne.</p>
       </div>
@@ -634,7 +634,7 @@ def om_os():
         <div class="ramme">
           <div class="foto-kort"><img src="/billeder/othman.webp" alt="Othman Ajjawi" width="400" height="400"></div>
         </div>
-        <h3>Othman Ajjawi</h3>
+        <h2>Othman Ajjawi</h2>
         <p class="rolle">Revisor og teknik</p>
         <p class="om">Othman har en kandidatgrad i erhvervsøkonomi og arbejder til daglig med økonomi, data og AI.</p>
       </div>
