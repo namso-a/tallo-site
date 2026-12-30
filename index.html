@@ -228,7 +228,7 @@
 
   /* Snap sker på figuren; skalering og falmning på kortet indeni, ellers flytter skaleringen snap-punktet */
   .udtalelse { flex: none; width: min(760px, calc(100vw - 64px)); margin: 0; scroll-snap-align: start; }
-  .u-kort { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: center; padding: 32px 36px 32px 32px; border-radius: 28px; background: #f5f4f8;
+  .u-kort { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; align-items: center; padding: 32px 36px 32px 32px; border-radius: 28px; background: #f5f4f8;
     transform: scale(var(--s, 1)); opacity: var(--o, 1); transform-origin: center; }
   .u-foto { aspect-ratio: 4 / 5; border-radius: 18px; background: #eeedf3; box-shadow: 0 24px 44px -26px rgba(22,20,29,.4); transform: rotate(-2.5deg); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
   .u-foto img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
@@ -263,13 +263,21 @@
     .spor-knap { width: 44px; height: 44px; }
     .spor { --kant: 20px; gap: 12px; margin-top: 24px; padding-top: 16px; padding-bottom: 32px; }
     .udtalelse { width: calc(100vw - 64px); }
-    .u-kort { grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; padding: 18px 18px 24px; border-radius: 24px; }
-    .u-foto { aspect-ratio: 1; width: 92px; transform: rotate(-3deg); }
+    /* 30. dec 2026 (Othman): billedet er vigtigere end teksten. Portrættet er stort, og citatet står ved siden af */
+    .u-kort { grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "foto pille" "foto titel" "hele hele" "mere mere" "navn navn";
+      gap: 0 16px; align-content: start; align-items: start; padding: 18px 18px 24px; border-radius: 24px; }
+    .udtalelse:not(.aaben) .u-tekst { display: contents; }
+    .u-foto { grid-area: foto; width: 132px; aspect-ratio: 4 / 5; transform: rotate(-2deg); }
     .u-foto img { object-position: 50% 22%; }
-    .u-fremhaev { margin-top: 14px; font-size: 25px; }
+    .u-kort > .u-tekst > .app-pille { grid-area: pille; justify-self: start; margin-top: 4px; }
+    .u-fremhaev { grid-area: titel; margin-top: 12px; font-size: 22px; }
+    .u-hele { grid-area: hele; margin-top: 20px; }
+    .u-mere { grid-area: mere; justify-self: start; }
+    .u-navn { grid-area: navn; }
+    .udtalelse.aaben .u-kort { grid-template-areas: none; grid-template-columns: minmax(0, 1fr); }
     .udtalelse.aaben .u-kort { align-content: center; padding: 24px; }
     .u-hele p { font-size: 15px; }
-    .u-hele.lang p { -webkit-line-clamp: 7; line-clamp: 7; }
+    .u-hele.lang p { -webkit-line-clamp: 5; line-clamp: 5; }
     .udtalelse.aaben .u-kort { min-height: 320px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -396,9 +404,9 @@
   <!-- pakker:start -->
   <section class="pakker" id="pakker">
     <div class="felt">
-      <h2>Bogføring og årsrapport. Fast pris.</h2>
+      <h2>Fast pris.</h2>
       <div class="ydelse">
-        <p class="sr">Med revisor</p>
+        <p class="ydelse-navn">Bogføring og moms</p>
         <p class="stortal-tal"><span data-tael="1000">1.000</span><span class="stortal-kr">kr.</span></p>
         <p class="stortal-md">om måneden plus moms</p>
         <ul class="ydelse-med"><li>Vi bogfører alt</li><li>Vi indberetter momsen</li><li>Din egen revisor at skrive til</li></ul>

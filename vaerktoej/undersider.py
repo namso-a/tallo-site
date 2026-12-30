@@ -225,7 +225,7 @@ def pakkeblok(overskrift=True, taet=False):
     """Én ydelse, ét kort (Othman 30. dec 2026: to tal side om side lignede to pakker, og det er det ikke).
     Øverst prisen om måneden for bogføring og moms; nederst i samme kort det, der kommer én gang om året,
     og tilkøb. Tallet tæller op, når det kommer frem (js/tallo.js, [data-tael])."""
-    h2 = '\n      <h2>Bogføring og årsrapport. Fast pris.</h2>' if overskrift else ""
+    h2 = '\n      <h2>Fast pris.</h2>' if overskrift else ""
     med = "".join(f"<li>{p}</li>" for p in ["Vi bogfører alt", "Vi indberetter momsen", "Din egen revisor at skrive til"])
     aar = "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [
         ("Årsrapporten", "6.000 kr. om året"),
@@ -234,7 +234,7 @@ def pakkeblok(overskrift=True, taet=False):
     return f"""<section class="pakker{' taet' if taet else ''}" id="pakker">
     <div class="felt">{h2}
       <div class="ydelse">
-        <p class="sr">Med revisor</p>
+        <p class="ydelse-navn">Bogføring og moms</p>
         <p class="stortal-tal"><span data-tael="1000">1.000</span><span class="stortal-kr">kr.</span></p>
         <p class="stortal-md">om måneden plus moms</p>
         <ul class="ydelse-med">{med}</ul>

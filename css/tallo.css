@@ -821,6 +821,8 @@ h1, .side-top h1, .udsagn h2 { font-size: var(--t-h1); font-weight: 500; line-he
 /* Pakkeblokken: én ydelse i ét kort (30. dec 2026) */
 .ydelse { width: min(520px, calc(100% - 40px)); margin: 52px auto 0; text-align: center; }  /* uden kasse (Othman 30. dec 2026) */
 
+.ydelse-navn { font-size: 18px; font-weight: 560; color: var(--blaek); }  /* så 1.000 kr. ikke læses som prisen på årsrapporten */
+.ydelse-navn + .stortal-tal { margin-top: 4px; }
 .stortal-tal { font-size: clamp(72px, 6.5vw, 96px); font-weight: 500; line-height: 1.2; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--blaa); }
 .stortal-kr { margin-left: .32em; font-size: .3em; font-weight: 500; letter-spacing: 0; }
 .stortal-md { margin-top: 2px; font-size: 15px; color: var(--daempet); }
