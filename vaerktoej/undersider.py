@@ -235,7 +235,6 @@ def pakkeblok(overskrift=True, taet=False):
     <div class="felt">{h2}
       <div class="ydelse">
         <p class="sr">Med revisor</p>
-        <p class="ydelse-status"><span class="app-pille ok">Start i dag</span></p>
         <p class="stortal-tal"><span data-tael="1000">1.000</span><span class="stortal-kr">kr.</span></p>
         <p class="stortal-md">om måneden plus moms</p>
         <ul class="ydelse-med">{med}</ul>
