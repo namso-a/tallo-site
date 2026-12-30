@@ -32,8 +32,9 @@ CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://app.cal.co
        "https://nznqjlrknpbnfzizxnkr.supabase.co https://app.cal.com; frame-src https://app.cal.com https://cal.com; "
        "object-src 'none'; base-uri 'self'; form-action https://nznqjlrknpbnfzizxnkr.supabase.co mailto:")
 
-MENU = [("/appen/", "Appen"), ("/priser/", "Priser"), ("/ai/", "AI"), ("/om-os/", "Om os")]
-FOD_LINKS = [("/appen/", "Appen"), ("/priser/", "Priser"), ("/ai/", "Sådan bruger vi AI"), ("/om-os/", "Om os"), ("/skift-revisor/", "Skift revisor"),
+# Rækkefølge efter vigtighed, og "Appen" hedder "Programmet", fordi det er på vej (Othman 30. dec 2026)
+MENU = [("/priser/", "Priser"), ("/om-os/", "Om os"), ("/ai/", "AI"), ("/appen/", "Programmet")]
+FOD_LINKS = [("/priser/", "Priser"), ("/om-os/", "Om os"), ("/ai/", "Sådan bruger vi AI"), ("/appen/", "Programmet"), ("/skift-revisor/", "Skift revisor"),
              ("/revisor-enkeltmandsvirksomhed/", "Revisor til enkeltmands&shy;virksomhed"), ("/revisor-aps/", "Revisor til ApS"),
              ("/digital-bogfoering/", "Digital bogføring"), ("/moms-frister/", "Momsfrister")]
 # Vores egne profiler (Othman 6. nov 2026): ikoner i footeren og sameAs i de strukturerede data. Ikonerne er fra Feather (MIT).
@@ -54,7 +55,7 @@ INDEKSERET = ["/", "/priser/", "/appen/", "/ai/", "/om-os/", "/revisor-enkeltman
 
 def strukturerede_data():
     """Hvem Tallo er, til Google (kun forsiden). Med revisor er åben (InStock) fra 9. nov 2026, i kundens eget program;
-    Gør det selv med AI er PreOrder, til vores program er registreret; ret den til InStock den dag. Ingen mailadresse (den er
+    Gør det selv med AI (500) er taget ud 30. dec 2026, til vores program åbner. Ingen mailadresse (den er
     skjult for robotter på siden) og ingen bedømmelser, vi ikke har."""
     def tilbud(navn, pris):
         nu = navn == "Med revisor"
@@ -69,7 +70,7 @@ def strukturerede_data():
                      "addressLocality": "Viby J", "addressCountry": "DK"},
          "areaServed": {"@type": "Country", "name": "Danmark"},
          "sameAs": [url for _, url, _ in SOME],
-         "makesOffer": [tilbud("Gør det selv med AI", 500), tilbud("Med revisor", 1000)]},
+         "makesOffer": [tilbud("Med revisor", 1000)]},
         {"@type": "WebSite", "@id": f"{DOMAENE}/#side", "url": f"{DOMAENE}/", "name": "Tallo", "inLanguage": "da",
          "publisher": {"@id": f"{DOMAENE}/#tallo"}},
     ]}
@@ -79,7 +80,7 @@ def strukturerede_data():
 # Forsidens største billeder hentes før skrifttypen og CSS'en: fotoet ses først overalt, app-billedet er det største på computer (LCP, 8. nov 2026)
 FORRANG_FORSIDE = """
 <link rel="preload" as="image" href="/billeder/top-foto.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/billeder/app-overblik-2x.webp" fetchpriority="high" media="(min-width: 768px)">"""
+<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp" fetchpriority="high" media="(min-width: 768px)">"""
 
 
 # Mohammeds nummer (Othman 8. nov 2026): han tager den første snak
@@ -221,34 +222,26 @@ def klister(drej):
 
 
 def pakkeblok(overskrift=True, taet=False):
-    """De to pakker som to store tal side om side (Othman 24. okt 2026, "Ét stort tal"). Tallene tæller op, når de kommer
-    frem (js/tallo.js, [data-tael]). Sætningen står øverst i stedet for pakkenavnet (navnet er kun for
-    skærmlæsere); de fire linjer står i en lige kolonne med flueben, dæmpede, indtil musen er på siden (Othman 26. okt 2026)."""
-    h2 = '\n      <h2>To pakker. Fast pris.</h2>' if overskrift else ""
-    def side(navn, tal, vist, saet, punkter, anb="", status=""):
-        li = "".join(f"<li>{p}</li>" for p in punkter)
-        return f"""<div class="stortal-side{anb}">
-          <p class="sr">{navn}</p>
-          <p class="stortal-status">{status}</p>
-          <p class="stortal-saet">{saet}</p>
-          <p class="stortal-tal"><span data-tael="{tal}">{vist}</span><span class="stortal-kr">kr.</span></p>
-          <p class="stortal-md">om måneden plus moms</p>
-          <div class="stortal-detaljer"><ul>{li}</ul></div>
-        </div>"""
-    venstre = side("Gør det selv med AI", 500, "500", "Du bogfører.", ["AI'en finder konto og moms", "Du godkender med ét tryk",
-                   "Skift til revisor fra måned til måned"],
-                   status='<a class="status-link" href="/?pakke=selv#kom"><span class="app-pille graa">Åbner senere · skriv dig op</span></a>')
-    hoejre = side("Med revisor", 1000, "1.000", "Vi bogfører.", ["Du rører ikke bogføringen", "Vi indberetter momsen",
-                  "Din egen revisor at skrive til"], " anb",
-                  status='<span class="app-pille ok">Start i dag</span>')
-    klisterlinje = ""  # linjen om kundens egen Claude/ChatGPT udgik med logoerne; Tallos figur hører ikke til der
+    """Én ydelse, ét kort (Othman 30. dec 2026: to tal side om side lignede to pakker, og det er det ikke).
+    Øverst prisen om måneden for bogføring og moms; nederst i samme kort det, der kommer én gang om året,
+    og tilkøb. Tallet tæller op, når det kommer frem (js/tallo.js, [data-tael])."""
+    h2 = '\n      <h2>Bogføring og årsrapport. Fast pris.</h2>' if overskrift else ""
+    med = "".join(f"<li>{p}</li>" for p in ["Vi bogfører alt", "Vi indberetter momsen", "Din egen revisor at skrive til"])
+    aar = "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [
+        ("Årsrapporten", "6.000 kr. om året"),
+        ("Selvangivelse og løn", "Tilkøb"),
+    ])
     return f"""<section class="pakker{' taet' if taet else ''}" id="pakker">
     <div class="felt">{h2}
-      <div class="stortal">
-        {venstre}
-        <div class="stortal-skille" aria-hidden="true"></div>
-        {hoejre}
-      </div>{klisterlinje}
+      <div class="ydelse">
+        <p class="sr">Med revisor</p>
+        <p class="ydelse-status"><span class="app-pille ok">Start i dag</span></p>
+        <p class="stortal-tal"><span data-tael="1000">1.000</span><span class="stortal-kr">kr.</span></p>
+        <p class="stortal-md">om måneden plus moms</p>
+        <ul class="ydelse-med">{med}</ul>
+        <dl class="ydelse-aar">{aar}</dl>
+      </div>
+      <p class="pakke-senere">Vores eget regnskabsprogram er på vej. <a href="/appen/">Læs om det</a></p>
       <div class="knapper">
         <a class="pille farve stor" href="/#kom">Bliv fri for regnskab</a>
         <a class="pille hvid stor" href="/priser/">Se hvad der er med</a>
@@ -316,54 +309,51 @@ def side(sti, titel, beskrivelse, krop, ekstra_hoved=""):
 JA, NEJ = '<span class="ja" role="img" aria-label="Med"></span>', '<span class="nej" role="img" aria-label="Ikke med">–</span>'
 # Kun flueben, undtagen tilkøb (Othman 24. okt 2026: færre rækker, og "Du bogfører selv"/"Vi bogfører for dig" som rækker)
 SAMMENLIGN = [
-    ("Regninger og fakturaer kommer ind af sig selv", JA, JA),
-    ("Ubegrænset antal bilag", JA, JA),
-    ("Overblik over salg, udgifter og overskud", JA, JA),
-    ("Vi bogfører for dig", NEJ, JA),
-    ("Vi indberetter momsen", NEJ, JA),
-    ("Løn, årsregnskab og selvangivelse", "Tilkøb", "Tilkøb"),
+    ("Regninger og fakturaer kommer ind af sig selv", JA),
+    ("Ubegrænset antal bilag", JA),
+    ("Vi bogfører for dig", JA),
+    ("Vi indberetter momsen", JA),
+    ("Din egen revisor at skrive til", JA),
+    ("Årsrapport", "6.000 kr. om året"),
+    ("Årsrapport for holdingselskab", "2.500 kr. om året"),
+    ("Selvangivelse og løn", "Tilkøb"),
 ]
 # Spørgsmål og svar: samme komponent tre steder, intet spørgsmål går igen (Othman 17. okt 2026). Forsiden har de
 # vigtigste lige før tilmeldingen; /priser pris og vilkår; /om-os jer to. Tredje felt: hvem der svarer (portræt).
 # Åben fra 9. nov 2026 (Othman): Med revisor i kundens eget regnskabsprogram til 1.000 kr., indtil vores program er live.
 # Den aftale laves for sig; handelsbetingelserne gælder pakkerne i vores program. Gør det selv med AI er vores program og
 # har venteliste, til det er registreret. Ingen programnavne på siden.
-NU_SVAR = ("Ja. Med revisor kan du starte i dag. Vi bogfører i det regnskabsprogram, du allerede bruger, til 1.000 kr. om "
-           "måneden plus moms. Dit program betaler du selv, indtil vi flytter dig over i vores. Gør det selv med AI åbner, "
-           "når vores program er registreret hos Erhvervsstyrelsen.")
+NU_SVAR = ("Ja. Vi bogfører i det regnskabsprogram, du allerede bruger, til 1.000 kr. om måneden plus moms. Dit program "
+           "betaler du selv. Vores eget regnskabsprogram er på vej, og vil du over i det, når det åbner, flytter vi dig.")
 FAQ_FORSIDE = [
     ("Kan jeg stole på, at AI'en bogfører rigtigt?",
      "AI'en er god til det, den har set før, men den kan tage fejl. Derfor bærer den det tunge læs, og en revisor "
-     "kvalitetssikrer den. Også momsen, før den indberettes. Vælger du Gør det selv med AI, godkender du selv hvert "
-     "forslag."),
-    ("Hvornår åbner Gør det selv med AI?", "Når vores program er registreret hos Erhvervsstyrelsen. Det kræver loven for "
-     "mange virksomheder. Skriv dig op, så skriver vi til dig den dag. Med revisor kan du starte i dag, i dit eget "
-     "regnskabsprogram."),
+     "kvalitetssikrer den. Også momsen, før den indberettes."),
+    ("Laver I også årsrapporten?", "Ja. Årsrapporten eller årsregnskabet koster 6.000 kr. om året plus moms. For et "
+     "holdingselskab er prisen 2.500 kr. Selvangivelsen er et tilkøb, og du får prisen, før du siger ja."),
     # Her står "bogholder" med vilje, så folk, der søger på ordet, kan finde os; vi kalder os ikke bogholder (Othman 6. nov 2026)
     ("Er I revisor eller bogholder?", "Vi kalder os revisor, fordi vi både bogfører, indberetter momsen og laver økonomiske "
      "beregninger. Søger du en bogholder, er du også det rigtige sted. Vi er ikke godkendte revisorer og afgiver ikke "
      "erklæringer. Har din virksomhed pligt til revision, skal du også bruge en godkendt revisor."),
     ("Er der binding?", "Nej. Du opsiger fra måned til måned."),
-    ("Hvad skal jeg selv gøre?", "Koble din bank til med dit eget MitID, én gang. Derefter kommer regninger og fakturaer ind af sig "
-     "selv. Har du betalt noget med egne penge, tager du et billede af kvitteringen i appen."),
+    ("Hvad skal jeg selv gøre?", "Giv os adgang til dit regnskabsprogram, én gang. Derefter bogfører vi løbende. Har du betalt "
+     "noget med egne penge, tager du et billede af kvitteringen og sender det til os."),
     # Ikke "forlader ikke EU": Cloudflare (bilagsadressen) er EU og USA, og kundens egen AI kan ligge uden for EU (30. okt 2026)
     # ISO 27001: leverandørerne er certificeret, ikke Tallo (tjekket 30. okt 2026); MitID via Idura (Othman 12. nov: flet ind i teksten)
-    ("Bliver mine data i EU?", "Dine data ligger i EU, og dine bilag bliver læst i EU. Programmet kører hos leverandører, der "
-     "er ISO 27001-certificeret, og du logger ind med MitID. Forbinder du din egen Claude eller "
-     "ChatGPT, sender vi det, du spørger om, til den tjeneste, og den kan ligge uden for EU. Det vælger du selv, og du kan "
-     "afbryde forbindelsen igen. Alle vores leverandører, og hvor de har "
+    ("Hvor ligger mine data?", "Din bogføring ligger i dit eget regnskabsprogram. Alle vores leverandører, og hvor de har "
      "data, står i <a href='/databehandleraftale/'>databehandleraftalen</a>."),
 ]
 FAQ_PRISER = [
     ("Hvad koster en revisor hos jer?", "Med revisor koster 1.000 kr. om måneden plus moms, fast, uanset hvor mange bilag du har. "
-     "Det er 12.000 kr. om året. Vi bogfører og indberetter momsen. Årsregnskab, selvangivelse og løn er tilkøb, og du får prisen, før du siger ja."),
+     "Det er 12.000 kr. om året. Vi bogfører og indberetter momsen. Årsrapporten koster 6.000 kr. om året plus moms. "
+     "Selvangivelse og løn er tilkøb, og du får prisen, før du siger ja."),
     ("Hvorfor er prisen fast?", "AI'en bærer det tunge læs, og en revisor kvalitetssikrer. Derfor tæller vi hverken bilag eller timer, "
      "og du ved, hvad regningen bliver, før den kommer."),
     ("Kan jeg starte nu?", NU_SVAR),
     ("Gælder det både enkeltmandsvirksomheder og ApS?", "Ja. Læs mere om <a href='/revisor-enkeltmandsvirksomhed/'>revisor til "
      "enkeltmandsvirksomhed</a> og <a href='/revisor-aps/'>revisor til ApS</a>."),
-    ("Kan jeg skifte pakke?", "Ja, fra måned til måned, begge veje."),
-    ("Hvad koster tilkøbene?", "Det afhænger af din virksomhed. Du får prisen, før du siger ja."),
+    ("Hvad koster årsrapporten?", "6.000 kr. om året plus moms, både for enkeltmandsvirksomheder og ApS. For et holdingselskab "
+     "er prisen 2.500 kr. Selvangivelsen er et tilkøb, og du får prisen, før du siger ja."),
     ("Kommer jeg fra et andet program?", "Så flytter vi dig gratis. Din historik kommer med. Læs om at <a href='/skift-revisor/'>skifte revisor</a>."),
 ]
 # /om-os har ingen spørgsmål og svar: de gentog kortene med Othman og Mohammed (Othman 9. nov 2026)
@@ -390,7 +380,7 @@ def priser():
     """Ét levende øjeblik: skyderen. Kvitteringerne lander i hele afsnittets baggrund, mens man trækker, og prisen står
     stille og nikker for hver 50 bilag (Othman 17. okt: papirerne som en del af baggrunden i stedet for et foto).
     Pakkedemoen bruges kun på forsiden, så den ikke gentages her."""
-    raekker = "\n".join(f'          <tr><th scope="row">{a}</th><td>{b}</td><td class="valgt">{c}</td></tr>' for a, b, c in SAMMENLIGN)
+    raekker = "\n".join(f'          <tr><th scope="row">{a}</th><td class="valgt">{b}</td></tr>' for a, b in SAMMENLIGN)
     top = """<div class="side-top">
       <h1>Fast pris, uanset hvor mange bilag du har</h1>
     </div>"""
@@ -403,22 +393,18 @@ def priser():
       </div>
       <div class="regner-scene" aria-hidden="true">
         <div class="regner-pris">
-          <div class="vaelger" data-valgt="bogholder">
-            <button type="button" data-pakke="selv" aria-pressed="false" tabindex="-1">Gør det selv med AI</button>
-            <button type="button" data-pakke="bogholder" aria-pressed="true" tabindex="-1">Med revisor</button>
-            <span class="glider"></span>
-          </div>
+          <p class="regner-navn">Med revisor</p>
           <p class="belob"><span data-pris>1.000</span><small>kr.</small></p>
           <p class="fast-linje">om måneden, plus moms</p>
         </div>
       </div>
     </div>"""
     tabel = f"""<div class="indre">
-      <div class="region-hoved midt" data-afslor><h2>Det hele, side om side</h2></div>
+      <div class="region-hoved midt" data-afslor><h2>Det er med</h2></div>
       <div class="tabel-ramme" data-afslor>
         <table class="sammenlign">
           <thead>
-            <tr><th scope="col"><span class="sr">Hvad er med</span></th><th scope="col">Gør det selv med AI<small>500 kr. om måneden</small></th><th scope="col" class="valgt">Med revisor<small>1.000 kr. om måneden</small></th></tr>
+            <tr><th scope="col"><span class="sr">Hvad er med</span></th><th scope="col" class="valgt">Med revisor<small>1.000 kr. om måneden</small></th></tr>
           </thead>
           <tbody>
 {raekker}
@@ -429,13 +415,13 @@ def priser():
     spoerg = faq(FAQ_PRISER)
     slut = """<div class="indre udsagn" data-afslor>
       <h2>Ingen binding.</h2>
-      <p>Med revisor kan du starte i dag.</p>
+      <p>Med revisor kan du starte i dag. Vores eget regnskabsprogram er <a href="/appen/">på vej</a>.</p>
       <div class="knapper">
         <a class="pille farve stor" href="/#kom">Bliv fri for regnskab</a>
         <a class="pille hvid stor" href="/#kom" data-book>Hellere en snak?</a>
       </div>
     </div>"""
-    return side("/priser/", "Hvad koster en revisor? 1.000 kr. om måneden, fast: Tallo", "Med revisor koster 1.000 kr. om måneden plus moms, fast, uden binding og med ubegrænset antal bilag. Vil du selv bogføre med AI-hjælp, koster det 500 kr.",
+    return side("/priser/", "Hvad koster en revisor? 1.000 kr. om måneden, fast: Tallo", "Med revisor koster 1.000 kr. om måneden plus moms, fast, uden binding og med ubegrænset antal bilag. Årsrapporten koster 6.000 kr. om året.",
                 "\n\n  ".join([region("lilla top regner-region", top + "\n    " + regner), region("papir", tabel),
                                 region("papir", spoerg), region("papir", slut)]))
 
@@ -471,21 +457,21 @@ def appen():
     (unsplash.com/photos/2MbXuj8PDrA) med appens mobilskærm lagt ind (.tmp/telefon_komp.py)."""
     top = """<div class="side-top delt">
       <div>
-        <h1>Alt om forretningen i lommen.</h1>
-        <p class="ingress">Se overskud, bank og moms, når du vil.</p>
+        <h1>Vores eget regnskabsprogram er på vej.</h1>
+        <p class="ingress">I dag bogfører vi i det program, du allerede har. Når vores eget åbner, ser du overskud, bank og moms i lommen, og vi flytter dig over, hvis du vil.</p>
         <div class="knapper">
-          <a class="pille farve" href="/#kom">Bliv fri for regnskab</a>
-          <a class="pille hvid" href="/#kom" data-book>Hellere en snak?</a>
+          <a class="pille farve" href="/?pakke=selv#kom">Skriv dig op</a>
+          <a class="pille hvid" href="/#kom">Bliv fri for regnskab i dag</a>
         </div>
       </div>
-      <figure class="top-foto"><img src="/billeder/appen-top.webp" srcset="/billeder/appen-top-1000.webp 1000w, /billeder/appen-top-1400.webp 1400w, /billeder/appen-top.webp 2000w" sizes="(max-width: 899px) 100vw, 640px" alt="En hånd, der holder en telefon med Tallos app, i en lille forretning" width="2000" height="1334" fetchpriority="high"></figure>
+      <figure class="top-foto"><img src="/billeder/appen-top.webp" srcset="/billeder/appen-top-1000.webp 1000w, /billeder/appen-top-1400.webp 1400w, /billeder/appen-top.webp 2000w" sizes="(max-width: 899px) 100vw, 640px" alt="En hånd, der holder en telefon med Tallos kommende program, i en lille forretning" width="2000" height="1334" fetchpriority="high"></figure>
     </div>"""
     TRIN = [
         ("overblik", "Du ved, hvor du står", "Overskud i år, hvad du har på kontoen, og hvad kunderne skylder dig."),
-        ("foer", "Regningen kommer selv", "En regning på mail eller en betaling i banken lander i appen af sig selv. Du skal ikke taste noget ind."),
-        ("efter", "Og bliver bogført", "AI'en bogfører den, og med revisor kvalitetssikrer vi. Gør du det selv, trykker du godkend."),
+        ("foer", "Regningen kommer selv", "En regning på mail eller en betaling i banken lander i programmet af sig selv. Du skal ikke taste noget ind."),
+        ("efter", "Og bliver bogført", "AI'en bogfører den, og din revisor kvalitetssikrer."),
         ("scan", "En kvittering tager et øjeblik", "Tag et billede, så er den med. Har du betalt med egne penge, siger du det, når du scanner."),
-        ("moms", "Momsen kommer ikke bag på dig", "Du ser beløbet og fristen længe før, og hvordan tallet er regnet. Med revisor indberetter vi den for dig."),
+        ("moms", "Momsen kommer ikke bag på dig", "Du ser beløbet og fristen længe før, og hvordan tallet er regnet. Vi indberetter den for dig."),
     ]
     tekster = "\n".join(f"""        <div class="ts-tekst" data-skaerm="{s_}"><span class="nr" aria-hidden="true">{i + 1}</span><h2>{t}</h2><p>{b}</p></div>""" for i, (s_, t, b) in enumerate(TRIN))
     CHIPS = [
@@ -502,7 +488,7 @@ def appen():
       </div>
       <div class="ts-scene">
         <div class="ts-ramme">
-          <div class="ts-telefon" role="img" aria-label="Tallos app på en telefon">
+          <div class="ts-telefon" role="img" aria-label="Tallos kommende program på en telefon">
             <img data-s="overblik" class="vist" src="/billeder/app-mobil-2x.webp" srcset="/billeder/app-mobil-520.webp 520w, /billeder/app-mobil-2x.webp 780w" sizes="(max-width: 899px) 166px, 316px" alt="" width="780" height="1688">
             <img data-s="foer" src="/billeder/app-mobil-transaktioner-2x.webp" srcset="/billeder/app-mobil-transaktioner-520.webp 520w, /billeder/app-mobil-transaktioner-2x.webp 780w" sizes="(max-width: 899px) 166px, 316px" alt="" width="780" height="1688" loading="lazy">
             <img data-s="efter" src="/billeder/app-mobil-transaktioner-bogfoert-2x.webp" srcset="/billeder/app-mobil-transaktioner-bogfoert-520.webp 520w, /billeder/app-mobil-transaktioner-bogfoert-2x.webp 780w" sizes="(max-width: 899px) 166px, 316px" alt="" width="780" height="1688" loading="lazy">
@@ -516,12 +502,12 @@ def appen():
     </div>"""
     # Uden foto og kort, kun overskrift og én knap (Othman 18. okt 2026)
     udsagn = """<div class="indre udsagn" data-afslor>
-      <h2>Se dine egne tal, den dag appen åbner.</h2>
+      <h2>Se dine egne tal, den dag programmet åbner.</h2>
       <div class="knapper">
         <a class="pille farve stor" href="/?pakke=selv#kom">Skriv dig op</a>
       </div>
     </div>"""
-    return side("/appen/", "Appen: Tallo", "Overskud, bank, bilag, fakturaer og moms ét sted. På telefonen og på computeren.",
+    return side("/appen/", "Vores regnskabsprogram er på vej: Tallo", "Tallos eget regnskabsprogram er på vej: overskud, bank, bilag og moms ét sted. Skriv dig op, så skriver vi, når det åbner.",
                 "\n\n  ".join([region("fersken top", top, ' data-detalje="bilag-ind"'), region("papir", scene), region("papir", udsagn)]))
 
 
@@ -565,7 +551,7 @@ def ai():
     bogholder = """<div class="indre bogholder-blok" data-afslor>
       <div class="bb-tekst">
         <h2>Din revisor hedder Othman</h2>
-        <p class="ingress">AI'en er hurtig og god til det, den har set før, men den kan tage fejl. Derfor kvalitetssikrer en revisor den, også momsen, før den indberettes. Gør du det selv med AI, godkender du selv hvert forslag.</p>
+        <p class="ingress">AI'en er hurtig og god til det, den har set før, men den kan tage fejl. Derfor kvalitetssikrer en revisor den, også momsen, før den indberettes.</p>
         <div class="knapper">
           <a class="pille farve stor" href="/#kom">Bliv fri for regnskab</a>
           <a class="pille hvid stor" href="/#kom" data-book>Hellere en snak?</a>
@@ -582,8 +568,8 @@ def ai():
     svar_ikon = [top_ikon] * 2
     chat = f"""<div class="indre">
       <div class="region-hoved midt" data-afslor>
-        <h2>Spørg din egen Claude eller ChatGPT</h2>
-        <p>Forbind din egen AI. Den kan læse dine tal og lave fakturaudkast, men aldrig bogføre, indberette moms eller slette noget.</p>
+        <h2>Snart: spørg din egen Claude eller ChatGPT</h2>
+        <p>Når <a href="/appen/">vores program</a> åbner, kan du forbinde din egen AI. Den kan læse dine tal og lave fakturaudkast, men aldrig bogføre, indberette moms eller slette noget.</p>
       </div>
       <div class="ai-chat" data-ai-chat>{hjoerne}
         <div class="ac-top">
@@ -628,7 +614,7 @@ def om_os():
         </div>
         <h2>Mohammed Chahrour</h2>
         <p class="rolle">Kunder og aftaler</p>
-        <p class="om">Mohammed er ved at afslutte sin kandidatgrad i jura. Han tager den første snak med dig og sørger for aftalerne.</p>
+        <p class="om">Mohammed er jurist. Han tager den første snak med dig og sørger for aftalerne.</p>
       </div>
       <div class="person">
         <div class="ramme">
@@ -884,7 +870,7 @@ def forside():
     fil = ROD / "index.html"
     s = fil.read_text(encoding="utf-8")
     s = erstat(s, "hoved", hoved("Tallo: revisor og bogføring til fast pris",
-                                 "Vi bogfører for dig, eller AI'en finder konto og moms, og du godkender. For enkeltmandsvirksomheder og ApS. Fast pris fra 500 kr. om måneden plus moms.", "/"))
+                                 "Vi bogfører for dig, indberetter momsen og laver årsrapporten. For enkeltmandsvirksomheder og ApS. Fast pris: 1.000 kr. om måneden og 6.000 kr. for årsrapporten, plus moms.", "/"))
     s = erstat(s, "menu", menu("/"))
     s = erstat(s, "pakker", "  " + pakkeblok())
     s = erstat(s, "faq", '  <section class="faq-forside" id="faq">\n    ' + faq(FAQ_FORSIDE) + "\n  </section>")
@@ -895,7 +881,7 @@ def forside():
 # ---------------------------------------------------------------------------------------------------- søgesider
 FAQ_MOMS = ("Hvor tit skal jeg indberette moms?", "Er virksomheden ny, hvert kvartal. Sælger du for under 5 mio. kr. om "
             "året og har indberettet og betalt til tiden, er det hvert halve år. Se <a href='/moms-frister/'>alle momsfrister</a>.")
-FAQ_PRIS = "Med revisor koster 1.000 kr. om måneden plus moms, til fast pris, og du kan starte i dag i dit eget regnskabsprogram. Gør det selv med AI koster 500 kr. og åbner, når vores program er registreret. Se <a href='/priser/'>pakkerne</a>."
+FAQ_PRIS = "Med revisor koster 1.000 kr. om måneden plus moms, til fast pris, og du kan starte i dag i dit eget regnskabsprogram. Årsrapporten koster 6.000 kr. om året plus moms. Se <a href='/priser/'>priserne</a>."
 GODKENDT = "Nej. Vi afgiver ikke erklæringer."
 SKAT_FRISTER = "https://skat.dk/en-us/businesses/vat/deadlines-filing-vat-returns-and-paying-vat"
 KILDER_MOMS = [("Skattestyrelsen: frister for moms", SKAT_FRISTER)]
@@ -968,7 +954,7 @@ def soegeside(sti, titel, beskrivelse, h1, ingress, svar_h2, svar, fakta_h2, fak
     bag = f"""<div class="indre bag" data-afslor>
       <div>
         <h2>Hvem svarer dig?</h2>
-        <p><b>Mohammed Chahrour</b> tager den første snak og sørger for aftalerne. Han er ved at afslutte sin kandidatgrad i jura.</p>
+        <p><b>Mohammed Chahrour</b> tager den første snak og sørger for aftalerne. Han er jurist.</p>
         <p><b>Othman Ajjawi</b> har en kandidatgrad i erhvervsøkonomi og arbejder til daglig med økonomi, data og AI.</p>
         <p><a href="/om-os/">Mere om os</a></p>
       </div>
@@ -1006,7 +992,7 @@ def revisor_enkeltmand():
                      "",
                      "Sådan ser dit år ud",
                      {7: [("1. juli", "Årets resultat til Skattestyrelsen", "Tilkøb")]},
-                     f"Her er det en ny virksomhed, der indberetter moms hvert kvartal. Sælger du for under 5 mio. kr. om året og har indberettet og betalt til tiden, er det hvert halve år, 1. marts og 1. september. Vælger du Gør det selv med AI, indberetter du selv momsen. Datoerne kan rykke sig lidt fra år til år, og den præcise frist står hos <a href=\"{SKAT_FRISTER}\" target=\"_blank\" rel=\"noopener\">Skattestyrelsen</a>.",
+                     f"Her er det en ny virksomhed, der indberetter moms hvert kvartal. Sælger du for under 5 mio. kr. om året og har indberettet og betalt til tiden, er det hvert halve år, 1. marts og 1. september. Datoerne kan rykke sig lidt fra år til år, og den præcise frist står hos <a href=\"{SKAT_FRISTER}\" target=\"_blank\" rel=\"noopener\">Skattestyrelsen</a>.",
                      "løn, årsregnskab og selvangivelse.",
                      [("Hvilke krav er der til en enkeltmandsvirksomhed?", "Du skal momsregistreres, når du sælger for mere end 50.000 kr. på 12 måneder, og <a href='/digital-bogfoering/'>bogføre digitalt</a>, når du har solgt for mere end 300.000 kr. to år i træk. Bilag og bogføring skal gemmes i 5 år, og årets resultat skal oplyses til Skattestyrelsen. Der er ikke krav om revisor."),
                       ("Hvad koster det?", FAQ_PRIS), FAQ_MOMS,
@@ -1030,7 +1016,7 @@ def revisor_aps():
                      "Overskrider I to af grænserne allerede i det første regnskabsår, har I pligt til revision fra start. Har I et holdingselskab, tæller koncernen samlet, og i enkelte brancher gælder særlige krav, også under grænserne.",
                      "Sådan ser jeres år ud",
                      {6: [("30. juni", "Årsrapport til Erhvervsstyrelsen og resultat til Skattestyrelsen", "Tilkøb")]},
-                     f"Her følger regnskabsåret kalenderåret, og selskabet er nyt, så momsen indberettes hvert kvartal. Sælger I for under 5 mio. kr. om året og har indberettet og betalt til tiden, er det hvert halve år, 1. marts og 1. september. Vælger I Gør det selv med AI, indberetter I selv momsen. Datoerne kan rykke sig lidt fra år til år, og den præcise frist står hos <a href=\"{SKAT_FRISTER}\" target=\"_blank\" rel=\"noopener\">Skattestyrelsen</a>.<br><br>Hele året skal selskabet <a href='/digital-bogfoering/'>bogføre digitalt</a>, og bilag og bogføring skal gemmes i 5 år, regnet fra regnskabsårets slutning.",
+                     f"Her følger regnskabsåret kalenderåret, og selskabet er nyt, så momsen indberettes hvert kvartal. Sælger I for under 5 mio. kr. om året og har indberettet og betalt til tiden, er det hvert halve år, 1. marts og 1. september. Datoerne kan rykke sig lidt fra år til år, og den præcise frist står hos <a href=\"{SKAT_FRISTER}\" target=\"_blank\" rel=\"noopener\">Skattestyrelsen</a>.<br><br>Hele året skal selskabet <a href='/digital-bogfoering/'>bogføre digitalt</a>, og bilag og bogføring skal gemmes i 5 år, regnet fra regnskabsårets slutning.",
                      "årsrapport, løn og selvangivelse.",
                      [("Hvordan fravælger vi revision?", "Det besluttes på den ordinære generalforsamling og gælder fremad. Står der noget om revision eller valg af revisor i vedtægterne, skal generalforsamlingen ændre dem. Ledelsespåtegningen skal sige, at selskabet har fravalgt revision, og at betingelserne er opfyldt. At revisoren fratræder, skal meldes til Erhvervsstyrelsen senest 2 uger efter beslutningen, med referatet fra generalforsamlingen."),
                       ("Kan I tage os, hvis vi har pligt til revision?", "Ja, til bogføringen. Årsrapporten skal en godkendt revisor stå for, og vi leverer grundlaget. I enkelte brancher gælder særlige krav, også under grænserne, så det tjekker vi, før vi begynder."),
@@ -1111,7 +1097,7 @@ def moms_frister():
                      ["Det afhænger af, hvor meget du sælger for. Nye virksomheder indberetter hvert kvartal. Sælger du for under 5 mio. kr. om året og har indberettet og betalt til tiden, er det hvert halve år. Over 50 mio. kr. er det hver måned.",
                       "Når et kvartal er slut, har du 2 måneder og 1 dag til at indberette og betale. Momsen for 1. kvartal skal altså ind senest 1. juni. Du kan også selv bede om at indberette hvert kvartal.",
                       "Kommer momsen ikke ind til tiden, fastsætter Skattestyrelsen et foreløbigt beløb, og du betaler et gebyr på 1.400 kr. for hver periode. Gebyret skal betales, også selv om du indberetter bagefter, og der regnes renter af beløbet, indtil det er betalt.",
-                      "Vælger du Med revisor, indberetter vi momsen for dig. Vælger du Gør det selv med AI, indberetter du selv, og du ser fristen i god tid."],
+                      "Med revisor indberetter vi momsen for dig, før fristen."],
                      "Det skal du vide",
                      [("1.400", "kr.", "Gebyr for hver periode, momsen ikke er indberettet til tiden. Renter kommer oveni.", 1400),
                       ("5", "mio. kr.", "Sælger du for under og har indberettet og betalt til tiden, indberetter du hvert halve år.", 5),

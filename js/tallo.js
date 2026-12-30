@@ -324,7 +324,7 @@
       if (h !== halvtreds) { if (halvtreds >= 0) nik(); halvtreds = h; }
     };
     skyder.addEventListener("input", opdater);
-    vaelg.addEventListener("click", (e) => {
+    if (vaelg) vaelg.addEventListener("click", (e) => {  // vælgeren er fjernet 30. dec 2026 (én hovedydelse)
       const b = e.target.closest("button"); if (!b) return;
       vaelg.dataset.valgt = b.dataset.pakke;
       vaelg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));

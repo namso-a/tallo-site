@@ -166,7 +166,7 @@ html.glid .nav.fast { background: var(--bund, var(--flade)); box-shadow: 0 1px 0
 .liste-kort .lk-raekke > div { flex: 1; min-width: 0; }
 .liste-kort .lk-titel { padding: 14px 0 4px; font-size: 14px; font-weight: 500; color: var(--daempet); }
 
-.tabel-ramme { width: min(960px, calc(100% - 32px)); margin: 56px auto 0; overflow: hidden; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px var(--lineal); }
+.tabel-ramme { width: min(760px, calc(100% - 32px)); margin: 56px auto 0; overflow: hidden; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px var(--lineal); }
 .sammenlign { width: 100%; border-collapse: collapse; font-size: 16px; }
 .sammenlign th, .sammenlign td { padding: 15px 22px; text-align: left; vertical-align: middle; }
 .sammenlign thead th { padding-top: 24px; padding-bottom: 18px; font-size: 17px; font-weight: 560; }
@@ -425,6 +425,7 @@ main:has(> .region.udtoning)::before { content: ""; position: absolute; inset: 0
 .regner-scene { display: grid; place-items: center; }
 @keyframes lander { from { opacity: 0; transform: translateY(-36px) rotate(var(--r)); } to { opacity: 1; transform: rotate(var(--r)); } }
 .regner-pris { position: relative; width: min(330px, 100%); }  /* står direkte i kortet, ingen boks i boksen (Othman 24. okt 2026) */
+.regner-pris .regner-navn { font-size: 17px; font-weight: 560; color: #3a2e88; }  /* før en vælger mellem to pakker (30. dec 2026) */
 .regner-pris .vaelger { margin: 0; width: 100%; background: #efedfb; }
 .regner-pris .vaelger button { min-height: 40px; padding: 4px 8px; font-size: 13px; }
 .regner-pris .belob { margin-top: 20px; font-size: 64px; font-weight: 500; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
@@ -733,13 +734,14 @@ html.stille .d-svg, html.stille .d-maerke { transition: none; }
   /* Tabellen på telefon: teksten i fuld bredde, de to pakkers svar side om side under den */
   .tabel-ramme { width: calc(100% - 24px); }
   .sammenlign, .sammenlign thead, .sammenlign tbody { display: block; }
-  .sammenlign tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sammenlign tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }  /* én kolonne fra 30. dec 2026 */
   .sammenlign .snart { white-space: normal; text-align: center; }
   .sammenlign thead th:first-child { display: none; }
   .sammenlign thead th { padding: 18px 14px 14px; font-size: 15px; }
   .sammenlign thead th small { font-size: 13px; }
-  .sammenlign tbody th { grid-column: 1 / -1; padding: 14px 14px 4px; font-size: 15px; font-weight: 500; }
-  .sammenlign td { width: auto; padding: 4px 14px 14px; font-size: 14px; }
+  .sammenlign tbody th { padding: 14px; font-size: 15px; font-weight: 500; }
+  .sammenlign thead th.valgt { grid-column: 1 / -1; }
+  .sammenlign td { width: auto; padding: 14px; font-size: 14px; text-align: right; white-space: nowrap; }
   .sammenlign td.valgt { background: none; }
   .spoergsmaal summary { font-size: 16px; }
   .spoergsmaal details p { padding-right: 0; font-size: 16px; }
@@ -816,29 +818,22 @@ h1, .side-top h1, .udsagn h2 { font-size: var(--t-h1); font-weight: 500; line-he
   .spoergsmaal details:not([open]) > summary:hover::after { transform: none; }
 }
 
-/* Forsidens pakker: to store tal side om side (Othman 24. okt 2026, "Ét stort tal", lidt mindre end i mockuppen) */
-.stortal { display: grid; grid-template-columns: 1fr 1px 1fr; width: min(1040px, calc(100% - 40px)); margin: 52px auto 0; }
-.stortal-skille { background: var(--lineal); }
-.stortal-side { padding: 8px 32px 0; transition: opacity .35s var(--let, ease-out); }
-.stortal-tal { margin-top: 2px; font-size: clamp(72px, 6.5vw, 96px); font-weight: 500; line-height: 1.25; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--blaek); }
-.stortal-side.anb .stortal-tal { color: var(--blaa); }
+/* Pakkeblokken: én ydelse i ét kort (30. dec 2026) */
+.ydelse { width: min(600px, calc(100% - 40px)); margin: 52px auto 0; padding: 40px 48px 12px; border-radius: 28px; background: #fff; box-shadow: inset 0 0 0 1px var(--lineal), 0 30px 70px -40px rgba(22,20,29,.25); text-align: center; }
+.ydelse-status { margin: 0 0 6px; }
+.stortal-tal { font-size: clamp(72px, 6.5vw, 96px); font-weight: 500; line-height: 1.2; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--blaa); }
 .stortal-kr { margin-left: .32em; font-size: .3em; font-weight: 500; letter-spacing: 0; }
-.stortal-md { margin-top: 4px; font-size: 15px; color: var(--daempet); }
-/* Hvad er åbent (9. nov 2026): Med revisor starter i dag, Gør det selv med AI har venteliste */
-.stortal-status { margin: 0 0 12px; }
-.stortal-status .status-link { display: inline-block; padding: 7px 0; margin: -7px 0; text-decoration: none; }  /* trykmål 44 px */
-.stortal-status .status-link:hover .app-pille { background: var(--lineal); color: var(--blaek); }
-.stortal-saet { font-size: 18px; font-weight: 500; letter-spacing: -.01em; }
-.stortal-detaljer > ul { list-style: none; width: fit-content; max-width: 100%; margin: 18px auto 0; padding: 0; text-align: left; }
-.stortal-detaljer li { position: relative; padding: 6px 0 6px 28px; font-size: 16px; line-height: 1.45; color: var(--blaek); }
-.stortal-detaljer li::before { content: ""; position: absolute; left: 3px; top: 13px; width: 11px; height: 6px; border-left: 2px solid var(--blaa); border-bottom: 2px solid var(--blaa); transform: rotate(-45deg); }
-@media (hover: hover) and (pointer: fine) {
-  .stortal:hover .stortal-side:not(:hover) { opacity: .42; }
-  /* Linjerne står dæmpede og bliver tydelige, når musen er på siden, også ved tallet (Othman 26. okt 2026) */
-  .stortal-detaljer li { opacity: .62; transition: opacity .3s var(--let, ease-out); }
-  .stortal-side:hover .stortal-detaljer li { opacity: 1; }
-  .stortal-side:hover .stortal-detaljer li:nth-child(2) { transition-delay: .04s; }
-  .stortal-side:hover .stortal-detaljer li:nth-child(3) { transition-delay: .08s; }
-  .stortal-side:hover .stortal-detaljer li:nth-child(4) { transition-delay: .12s; }
+.stortal-md { margin-top: 2px; font-size: 15px; color: var(--daempet); }
+.ydelse-med { display: flex; flex-direction: column; gap: 6px; width: fit-content; list-style: none; margin: 26px auto 0; padding: 0; text-align: left; }
+.ydelse-med li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.45; color: var(--blaek); }
+.ydelse-med li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 11px; height: 6px; border-left: 2px solid var(--blaa); border-bottom: 2px solid var(--blaa); transform: rotate(-45deg); }
+.ydelse-aar { margin: 34px 0 0; text-align: left; }
+.ydelse-aar div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-top: 1px solid var(--lineal); }
+.ydelse-aar dt { font-size: 16px; color: var(--blaek); }
+.ydelse-aar dd { margin: 0; font-size: 16px; font-weight: 560; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pakke-senere { margin-top: 32px; text-align: center; font-size: 15px; color: var(--daempet); }
+.pakke-senere a { color: var(--blaa); text-underline-offset: 4px; text-decoration-color: rgba(75,58,166,.35); }
+@media (max-width: 760px) {
+  .ydelse { padding: 32px 22px 6px; border-radius: 24px; }
+  .ydelse-aar dt, .ydelse-aar dd { font-size: 15px; }
 }
-@media (max-width: 760px) { .stortal { grid-template-columns: 1fr; gap: 44px; } .stortal-skille { display: none; } .stortal-side { padding: 0; } }

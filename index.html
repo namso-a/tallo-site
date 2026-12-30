@@ -8,13 +8,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>Tallo: revisor og bogføring til fast pris</title>
-<meta name="description" content="Vi bogfører for dig, eller AI'en finder konto og moms, og du godkender. For enkeltmandsvirksomheder og ApS. Fast pris fra 500 kr. om måneden plus moms.">
+<meta name="description" content="Vi bogfører for dig, indberetter momsen og laver årsrapporten. For enkeltmandsvirksomheder og ApS. Fast pris: 1.000 kr. om måneden og 6.000 kr. for årsrapporten, plus moms.">
 <link rel="canonical" href="https://tallo.dk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tallo">
 <meta property="og:url" content="https://tallo.dk/">
 <meta property="og:title" content="Tallo: revisor og bogføring til fast pris">
-<meta property="og:description" content="Vi bogfører for dig, eller AI'en finder konto og moms, og du godkender. For enkeltmandsvirksomheder og ApS. Fast pris fra 500 kr. om måneden plus moms.">
+<meta property="og:description" content="Vi bogfører for dig, indberetter momsen og laver årsrapporten. For enkeltmandsvirksomheder og ApS. Fast pris: 1.000 kr. om måneden og 6.000 kr. for årsrapporten, plus moms.">
 <meta property="og:image" content="https://tallo.dk/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,11 +24,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="image" href="/billeder/top-foto.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/billeder/app-overblik-2x.webp" fetchpriority="high" media="(min-width: 768px)">
+<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp" fetchpriority="high" media="(min-width: 768px)">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/geist.woff2" crossorigin>
 <link rel="stylesheet" href="/css/tallo.css">
 <script>document.documentElement.classList.add("zoom"); if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("stille");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AccountingService", "@id": "https://tallo.dk/#tallo", "name": "Tallo", "url": "https://tallo.dk/", "image": "https://tallo.dk/og.png", "logo": "https://tallo.dk/favicon-192.png", "vatID": "DK46951301", "description": "Revisor og bogføring til fast pris for enkeltmandsvirksomheder og ApS.", "address": {"@type": "PostalAddress", "postalCode": "8260", "addressLocality": "Viby J", "addressCountry": "DK"}, "areaServed": {"@type": "Country", "name": "Danmark"}, "sameAs": ["https://www.instagram.com/tallo_dk/", "https://www.facebook.com/tallo.dk/", "https://www.linkedin.com/company/tallo.dk/"], "makesOffer": [{"@type": "Offer", "name": "Gør det selv med AI", "availability": "https://schema.org/PreOrder", "url": "https://tallo.dk/priser/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 500, "priceCurrency": "DKK", "unitText": "MON", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Med revisor", "availability": "https://schema.org/InStock", "url": "https://tallo.dk/priser/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1000, "priceCurrency": "DKK", "unitText": "MON", "valueAddedTaxIncluded": false}}]}, {"@type": "WebSite", "@id": "https://tallo.dk/#side", "url": "https://tallo.dk/", "name": "Tallo", "inLanguage": "da", "publisher": {"@id": "https://tallo.dk/#tallo"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AccountingService", "@id": "https://tallo.dk/#tallo", "name": "Tallo", "url": "https://tallo.dk/", "image": "https://tallo.dk/og.png", "logo": "https://tallo.dk/favicon-192.png", "vatID": "DK46951301", "description": "Revisor og bogføring til fast pris for enkeltmandsvirksomheder og ApS.", "address": {"@type": "PostalAddress", "postalCode": "8260", "addressLocality": "Viby J", "addressCountry": "DK"}, "areaServed": {"@type": "Country", "name": "Danmark"}, "sameAs": ["https://www.instagram.com/tallo_dk/", "https://www.facebook.com/tallo.dk/", "https://www.linkedin.com/company/tallo.dk/"], "makesOffer": [{"@type": "Offer", "name": "Med revisor", "availability": "https://schema.org/InStock", "url": "https://tallo.dk/priser/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1000, "priceCurrency": "DKK", "unitText": "MON", "valueAddedTaxIncluded": false}}]}, {"@type": "WebSite", "@id": "https://tallo.dk/#side", "url": "https://tallo.dk/", "name": "Tallo", "inLanguage": "da", "publisher": {"@id": "https://tallo.dk/#tallo"}}]}</script>
 <!-- hoved:slut -->
 <!-- Forrang for det største billede pr. skærm står i hoved() i vaerktoej/undersider.py -->
 <!--
@@ -288,12 +288,10 @@
   @keyframes saetning-ind { from { opacity: 0; transform: translateY(14px); } }
   .punkter li.aktiv { min-height: 2.16em; font-size: clamp(40px, 3.6vw, 54px); }  /* to linjer, så stregen står fast */
   .fremdrift { width: 170px; margin-top: 28px; }
+  /* Telefonen (30. dec 2026): én fast overskrift, ingen skiftende sætninger; kun listen ændrer sig */
   @media (max-width: 899px) {
-    .punkter { margin-top: 0; }
-    .punkter button, .punkter li.aktiv button { font-size: 32px; }
-    .punkter li.aktiv { font-size: 32px; }
-    .fremdrift { width: 156px; margin-top: 6px; margin-bottom: -10px; }
-    .fremdrift button { min-height: 44px; }  /* trykflade 44 px, stregen samme sted */
+    html.zoom .produkt h2 { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; font-size: 30px; line-height: 1.1; letter-spacing: -.03em; }
+    html.zoom .punkter, html.zoom .fremdrift { display: none; }
   }
 </style>
 <style>
@@ -317,10 +315,10 @@
 <nav class="nav" id="nav" aria-label="Hovedmenu">
   <a class="logo" href="/" aria-label="Tallo, til forsiden">tallo</a>
   <ul class="nav-links">
-    <li><a href="/appen/">Appen</a></li>
     <li><a href="/priser/">Priser</a></li>
-    <li><a href="/ai/">AI</a></li>
     <li><a href="/om-os/">Om os</a></li>
+    <li><a href="/ai/">AI</a></li>
+    <li><a href="/appen/">Programmet</a></li>
   </ul>
   <div class="nav-hoejre">
     <a class="pille farve" href="/#kom">Bliv fri for regnskab</a>
@@ -331,10 +329,10 @@
   <div class="menu-top"><a class="logo" href="/">tallo</a><button class="menu-luk" type="button" aria-label="Luk menuen">×</button></div>
   <ul>
     <li><a href="/" aria-current="page">Forsiden</a></li>
-    <li><a href="/appen/">Appen</a></li>
     <li><a href="/priser/">Priser</a></li>
-    <li><a href="/ai/">AI</a></li>
     <li><a href="/om-os/">Om os</a></li>
+    <li><a href="/ai/">AI</a></li>
+    <li><a href="/appen/">Programmet</a></li>
   </ul>
   <a class="pille farve" href="/#kom">Bliv fri for regnskab</a>
   <p class="lille">Eller skriv til <a data-u="kontakt" data-d="tallo.dk" href="#">kontakt (at) tallo.dk</a></p>
@@ -359,61 +357,20 @@
 
         <div class="skaerm" id="skaerm" aria-hidden="true">
           <div class="lag d" id="lagD">
-            <img data-s="overblik" class="vist" src="/billeder/app-overblik-2x.webp" srcset="/billeder/app-overblik-1200.webp 1200w, /billeder/app-overblik-2x.webp 2880w" sizes="(max-width: 767px) 400px, 1440px" alt="" width="2880" height="1800">
-            <img data-s="foer" data-src="/billeder/app-transaktioner-2x.webp" alt="" width="2880" height="1800">
-            <img data-s="efter" data-src="/billeder/app-transaktioner-bogfoert-2x.webp" alt="" width="2880" height="1800">
-            <img data-s="moms" data-src="/billeder/app-moms-2x.webp" alt="" width="2880" height="1800">
+            <img data-s="t0" class="vist" src="/billeder/arbejde-0-2x.webp" srcset="/billeder/arbejde-0-1200.webp 1200w, /billeder/arbejde-0-2x.webp 2880w" sizes="(max-width: 767px) 400px, 1440px" alt="" width="2880" height="1800">
+            <img data-s="t1" data-src="/billeder/arbejde-1-2x.webp" alt="" width="2880" height="1800">
+            <img data-s="t2" data-src="/billeder/arbejde-2-2x.webp" alt="" width="2880" height="1800">
+            <img data-s="t3" data-src="/billeder/arbejde-3-2x.webp" alt="" width="2880" height="1800">
           </div>
           <div class="lag m" id="lagM">
-            <img data-s="overblik" class="vist" data-src="/billeder/app-mobil-2x.webp" alt="" width="780" height="1688">
-            <img data-s="foer" data-src="/billeder/app-mobil-transaktioner-2x.webp" alt="" width="780" height="1688">
-            <img data-s="efter" data-src="/billeder/app-mobil-transaktioner-bogfoert-2x.webp" alt="" width="780" height="1688">
-            <img data-s="moms" data-src="/billeder/app-mobil-moms-2x.webp" alt="" width="780" height="1688">
+            <img data-s="t0" class="vist" data-src="/billeder/arbejde-mobil-0-2x.webp" alt="" width="780" height="1688">
+            <img data-s="t1" data-src="/billeder/arbejde-mobil-1-2x.webp" alt="" width="780" height="1688">
+            <img data-s="t2" data-src="/billeder/arbejde-mobil-2-2x.webp" alt="" width="780" height="1688">
+            <img data-s="t3" data-src="/billeder/arbejde-mobil-3-2x.webp" alt="" width="780" height="1688">
           </div>
           <span class="daemp"></span>
         </div>
 
-        <!-- Én regning hele vejen: Mejeriet Nords regning følges gennem fire kort foran den slørede app -->
-        <div class="fokus" id="fokus" aria-hidden="true">
-          <div class="fk" data-trin="0">
-            <p class="fk-lbl">Indbakke · i dag 08.14</p>
-            <div class="regning">
-              <p class="r-fra"><span class="kilde mail">Mail</span>Mejeriet Nord</p>
-              <p class="r-sub">Faktura 4471 · 30 kg smør og fløde</p>
-              <p class="fk-tal">2.210,00 <small>kr.</small></p>
-            </div>
-            <p class="fk-fod"><span class="app-pille ok">✓ Ligger i appen</span> Ingen har tastet noget ind.</p>
-          </div>
-          <div class="fk" data-trin="1">
-            <p class="fk-lbl">Mejeriet Nord · 2.210,00 kr.</p>
-            <dl class="moms bogf">
-              <dt>Konto</dt><dd>Varer og råvarer</dd>
-              <dt>Moms 25 %</dt><dd>442,00 kr.</dd>
-              <dt>Bilag</dt><dd>Faktura 4471</dd>
-            </dl>
-            <p class="fk-fod bogf-status"><span class="figur i-bogfoert" style="--drej:-8deg" aria-hidden="true"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><path fill="#4b3aa6" d="M25 15.5 39 9v35c0 2.6 1.3 3.8 3.8 3.8h4.4v9.2h-6.1C31.4 57 25 53.2 25 45z"/><rect x="10" y="23.5" width="44" height="9" rx="4.5" fill="#4b3aa6"/><g fill="#fff" stroke="#4b3aa6" stroke-width="2.6"><circle cx="21.5" cy="28" r="7.2"/><circle cx="42.5" cy="28" r="7.2"/></g><g class="oejne"><circle cx="22.3" cy="28.6" r="2.6" fill="#16141d"/><circle cx="43.3" cy="28.6" r="2.6" fill="#16141d"/></g></svg></span><span class="app-pille ok">✓ Bogført</span></p>
-          </div>
-          <div class="fk" data-trin="2">
-            <p class="fk-lbl">Moms for 4. kvartal</p>
-            <dl class="moms">
-              <dt>Moms af salg</dt><dd>24.310,00</dd>
-              <dt>Moms af dine køb</dt><dd>−6.120,50</dd>
-              <dt class="heraf">heraf Mejeriet Nord</dt><dd class="heraf">−442,00</dd>
-            </dl>
-            <div class="moms-streg"></div>
-            <p class="moms-total"><span>At betale</span><b><span data-tael="18189.50" data-dec="2" data-forsink="900">18.189,50</span> kr.</b></p>
-            <p class="fk-fod">Vi indberetter den inden 1. marts 2027.</p>
-          </div>
-          <div class="fk" data-trin="3">
-            <p class="fk-lbl">Mejeriet Nord · faktura 4471</p>
-            <ul class="tjek">
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Kom ind af sig selv</li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Bogført</li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Med i momsen</li>
-            </ul>
-            <p class="fk-fod">Du har ikke rørt den.</p>
-          </div>
-        </div>
       </div>
 
       <div class="produkt" id="produkt">
@@ -426,7 +383,7 @@
         </ol>
         <div class="fremdrift" aria-label="Trin"><button type="button" data-til="0" aria-label="Regningen kommer ind."></button><button type="button" data-til="1" aria-label="Vi bogfører den."></button><button type="button" data-til="2" aria-label="Vi indberetter momsen."></button></div>
         <figure class="statisk">
-          <img id="statiskBillede" src="/billeder/app-overblik-2x.webp" alt="Tallos app: overskud, penge på kontoen, hvad kunderne skylder, momsen, og det du skal tage stilling til" width="2880" height="1800" loading="lazy">
+          <img id="statiskBillede" src="/billeder/arbejde-3-2x.webp" alt="Decembers liste: regningerne er bogført, momsen er indberettet, og årsrapporten er planlagt. Du skal ikke gøre noget." width="2880" height="1800" loading="lazy">
         </figure>
       </div>
     </div>
@@ -435,26 +392,16 @@
   <!-- pakker:start -->
   <section class="pakker" id="pakker">
     <div class="felt">
-      <h2>To pakker. Fast pris.</h2>
-      <div class="stortal">
-        <div class="stortal-side">
-          <p class="sr">Gør det selv med AI</p>
-          <p class="stortal-status"><a class="status-link" href="/?pakke=selv#kom"><span class="app-pille graa">Åbner senere · skriv dig op</span></a></p>
-          <p class="stortal-saet">Du bogfører.</p>
-          <p class="stortal-tal"><span data-tael="500">500</span><span class="stortal-kr">kr.</span></p>
-          <p class="stortal-md">om måneden plus moms</p>
-          <div class="stortal-detaljer"><ul><li>AI'en finder konto og moms</li><li>Du godkender med ét tryk</li><li>Skift til revisor fra måned til måned</li></ul></div>
-        </div>
-        <div class="stortal-skille" aria-hidden="true"></div>
-        <div class="stortal-side anb">
-          <p class="sr">Med revisor</p>
-          <p class="stortal-status"><span class="app-pille ok">Start i dag</span></p>
-          <p class="stortal-saet">Vi bogfører.</p>
-          <p class="stortal-tal"><span data-tael="1000">1.000</span><span class="stortal-kr">kr.</span></p>
-          <p class="stortal-md">om måneden plus moms</p>
-          <div class="stortal-detaljer"><ul><li>Du rører ikke bogføringen</li><li>Vi indberetter momsen</li><li>Din egen revisor at skrive til</li></ul></div>
-        </div>
+      <h2>Bogføring og årsrapport. Fast pris.</h2>
+      <div class="ydelse">
+        <p class="sr">Med revisor</p>
+        <p class="ydelse-status"><span class="app-pille ok">Start i dag</span></p>
+        <p class="stortal-tal"><span data-tael="1000">1.000</span><span class="stortal-kr">kr.</span></p>
+        <p class="stortal-md">om måneden plus moms</p>
+        <ul class="ydelse-med"><li>Vi bogfører alt</li><li>Vi indberetter momsen</li><li>Din egen revisor at skrive til</li></ul>
+        <dl class="ydelse-aar"><div><dt>Årsrapporten</dt><dd>6.000 kr. om året</dd></div><div><dt>Selvangivelse og løn</dt><dd>Tilkøb</dd></div></dl>
       </div>
+      <p class="pakke-senere">Vores eget regnskabsprogram er på vej. <a href="/appen/">Læs om det</a></p>
       <div class="knapper">
         <a class="pille farve stor" href="/#kom">Bliv fri for regnskab</a>
         <a class="pille hvid stor" href="/priser/">Se hvad der er med</a>
@@ -510,7 +457,7 @@
         </div>
         <h3>Mohammed Chahrour</h3>
         <p class="rolle">Kunder og aftaler</p>
-        <p class="om">Mohammed er ved at afslutte sin kandidatgrad i jura. Han tager den første snak med dig og sørger for aftalerne.</p>
+        <p class="om">Mohammed er jurist. Han tager den første snak med dig og sørger for aftalerne.</p>
       </div>
     </div>
   </section>
@@ -521,7 +468,7 @@
       <h2>Bliv fri for regnskab på 2 minutter.</h2>
     </div>
     <div class="kom-gitter">
-      <form class="tilmeld" id="tilmeld" data-ok-bogholder="Tak. Mohammed skriver til dig inden for en hverdag." data-ok-selv="Tak. Du er skrevet op, og vi skriver til dig, den dag Gør det selv med AI åbner." action="https://nznqjlrknpbnfzizxnkr.supabase.co/functions/v1/tilmelding" method="post">
+      <form class="tilmeld" id="tilmeld" data-ok-bogholder="Tak. Mohammed skriver til dig inden for en hverdag." data-ok-selv="Tak. Du er skrevet op, og vi skriver til dig, den dag vores program åbner." action="https://nznqjlrknpbnfzizxnkr.supabase.co/functions/v1/tilmelding" method="post">
         <input type="checkbox" name="botcheck" class="faelde" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="mail-linje">
           <label class="sr" for="mail">Din mail</label>
@@ -531,9 +478,9 @@
         <fieldset class="sr">
           <legend>Pakke</legend>
           <label><input type="radio" name="pakke" value="bogholder" checked> Med revisor, 1.000 kr. om måneden</label>
-          <label><input type="radio" name="pakke" value="selv"> Gør det selv med AI, 500 kr. om måneden</label>
+          <label><input type="radio" name="pakke" value="selv"> Venteliste til vores eget regnskabsprogram</label>
         </fieldset>
-        <p class="pakkelinje"><b id="pakkeNavn" data-bogholder="Med revisor" data-selv="Gør det selv med AI">Med revisor</b> <span id="pakkePris" data-bogholder="1.000 kr. om måneden, fast." data-selv="500 kr. om måneden. Åbner senere.">1.000 kr. om måneden, fast.</span> <button type="button" class="pakke-link" id="pakkeLink" data-bogholder="Hellere bogføre selv?" data-selv="Hellere at vi bogfører?">Hellere bogføre selv?</button></p>
+        <p class="pakkelinje"><b id="pakkeNavn" data-bogholder="Med revisor" data-selv="Vores eget program">Med revisor</b> <span id="pakkePris" data-bogholder="1.000 kr. om måneden, fast." data-selv="Vi skriver til dig, når det åbner.">1.000 kr. om måneden, fast.</span></p>
         <p class="formular-status" role="status" aria-live="polite"></p>
       </form>
 
@@ -553,12 +500,12 @@
     <div class="faq">
       <h2>Spørgsmål og svar</h2>
       <div class="spoergsmaal" data-faq>
-        <details><summary>Kan jeg stole på, at AI'en bogfører rigtigt?</summary><div class="svar"><p>AI'en er god til det, den har set før, men den kan tage fejl. Derfor bærer den det tunge læs, og en revisor kvalitetssikrer den. Også momsen, før den indberettes. Vælger du Gør det selv med AI, godkender du selv hvert forslag.</p></div></details>
-        <details><summary>Hvornår åbner Gør det selv med AI?</summary><div class="svar"><p>Når vores program er registreret hos Erhvervsstyrelsen. Det kræver loven for mange virksomheder. Skriv dig op, så skriver vi til dig den dag. Med revisor kan du starte i dag, i dit eget regnskabsprogram.</p></div></details>
+        <details><summary>Kan jeg stole på, at AI'en bogfører rigtigt?</summary><div class="svar"><p>AI'en er god til det, den har set før, men den kan tage fejl. Derfor bærer den det tunge læs, og en revisor kvalitetssikrer den. Også momsen, før den indberettes.</p></div></details>
+        <details><summary>Laver I også årsrapporten?</summary><div class="svar"><p>Ja. Årsrapporten eller årsregnskabet koster 6.000 kr. om året plus moms. For et holdingselskab er prisen 2.500 kr. Selvangivelsen er et tilkøb, og du får prisen, før du siger ja.</p></div></details>
         <details><summary>Er I revisor eller bogholder?</summary><div class="svar"><p>Vi kalder os revisor, fordi vi både bogfører, indberetter momsen og laver økonomiske beregninger. Søger du en bogholder, er du også det rigtige sted. Vi er ikke godkendte revisorer og afgiver ikke erklæringer. Har din virksomhed pligt til revision, skal du også bruge en godkendt revisor.</p></div></details>
         <details><summary>Er der binding?</summary><div class="svar"><p>Nej. Du opsiger fra måned til måned.</p></div></details>
-        <details><summary>Hvad skal jeg selv gøre?</summary><div class="svar"><p>Koble din bank til med dit eget MitID, én gang. Derefter kommer regninger og fakturaer ind af sig selv. Har du betalt noget med egne penge, tager du et billede af kvitteringen i appen.</p></div></details>
-        <details><summary>Bliver mine data i EU?</summary><div class="svar"><p>Dine data ligger i EU, og dine bilag bliver læst i EU. Programmet kører hos leverandører, der er ISO 27001-certificeret, og du logger ind med MitID. Forbinder du din egen Claude eller ChatGPT, sender vi det, du spørger om, til den tjeneste, og den kan ligge uden for EU. Det vælger du selv, og du kan afbryde forbindelsen igen. Alle vores leverandører, og hvor de har data, står i <a href='/databehandleraftale/'>databehandleraftalen</a>.</p></div></details>
+        <details><summary>Hvad skal jeg selv gøre?</summary><div class="svar"><p>Giv os adgang til dit regnskabsprogram, én gang. Derefter bogfører vi løbende. Har du betalt noget med egne penge, tager du et billede af kvitteringen og sender det til os.</p></div></details>
+        <details><summary>Hvor ligger mine data?</summary><div class="svar"><p>Din bogføring ligger i dit eget regnskabsprogram. Alle vores leverandører, og hvor de har data, står i <a href='/databehandleraftale/'>databehandleraftalen</a>.</p></div></details>
       </div>
     </div>
   </section>
@@ -580,10 +527,10 @@
     <div>
       <span class="titel">Tallo</span>
       <ul>
-        <li><a href="/appen/">Appen</a></li>
         <li><a href="/priser/">Priser</a></li>
-        <li><a href="/ai/">Sådan bruger vi AI</a></li>
         <li><a href="/om-os/">Om os</a></li>
+        <li><a href="/ai/">Sådan bruger vi AI</a></li>
+        <li><a href="/appen/">Programmet</a></li>
         <li><a href="/skift-revisor/">Skift revisor</a></li>
         <li><a href="/revisor-enkeltmandsvirksomhed/">Revisor til enkeltmands&shy;virksomhed</a></li>
         <li><a href="/revisor-aps/">Revisor til ApS</a></li>
@@ -615,20 +562,15 @@
   const tilmeld = document.getElementById("tilmeld");
   const mailFelt = document.getElementById("mail");
   // Knappen følger pakken: Med revisor er åben ("Bliv fri for regnskab"), Gør det selv med AI er venteliste ("Skriv mig op").
-  // /?pakke=selv#kom (fra 500-pakken og /appen) vælger ventelisten på forhånd.
-  // Pakken er skjulte radioknapper; sætningen under feltet viser den valgte, og linket skifter (29. nov 2026).
+  // /?pakke=selv#kom (fra programsiden /appen) vælger ventelisten til vores program på forhånd.
+  // Pakken er skjulte radioknapper; sætningen under feltet viser den valgte (30. dec 2026: intet skift-link, én hovedpakke).
   const sendKnap = tilmeld.querySelector('button[type="submit"]');
   const pakkeNu = () => (tilmeld.querySelector('input[name="pakke"]:checked') || {}).value || "bogholder";
-  const foelger = ["pakkeNavn", "pakkePris", "pakkeLink"].map((id) => document.getElementById(id));
+  const foelger = ["pakkeNavn", "pakkePris"].map((id) => document.getElementById(id));
   const opdaterKnap = () => {
     sendKnap.setAttribute("aria-label", sendKnap.dataset[pakkeNu()]);
     foelger.forEach((el) => { el.textContent = el.dataset[pakkeNu()]; });
   };
-  document.getElementById("pakkeLink").addEventListener("click", () => {
-    tilmeld.querySelector(`input[name="pakke"][value="${pakkeNu() === "selv" ? "bogholder" : "selv"}"]`).checked = true;
-    opdaterKnap();
-    mailFelt.focus({ preventScroll: true });
-  });
   const forvalgt = new URLSearchParams(location.search).get("pakke");
   if (forvalgt === "selv" || forvalgt === "bogholder") tilmeld.querySelector(`input[name="pakke"][value="${forvalgt}"]`).checked = true;
   tilmeld.addEventListener("change", opdaterKnap);
@@ -684,11 +626,12 @@
   const TRIN = 450;   // px pr. punkt
   const PUNKTER = 4;   // tre trin og afslutningen
   const START = ZOOM + OVER;
-  // Appens skærmbilleder: desktop er 1440 × 900 med en 264 px sidebjælke, mobil 390 × 844
+  // Skærmbillederne (decembers liste, .tmp/status/arbejde.html): desktop er 1440 × 900 med en 264 px sidebjælke, mobil 390 × 844
   const APP = { d: { w: 1440, h: 900, side: 264 }, m: { w: 390, h: 844 } };
-  const SKAERME = ["foer", "efter", "moms", "moms"]; // pr. punkt, sløret bag kortet; afslutningen står foran momsen
-  const STATISK = { d: ["app-transaktioner-2x", "app-transaktioner-bogfoert-2x", "app-moms-2x", "app-moms-2x"],
-                    m: ["app-mobil-transaktioner-2x", "app-mobil-transaktioner-bogfoert-2x", "app-mobil-moms-2x", "app-mobil-moms-2x"] };
+  // Listen bliver klaret trin for trin, mens man ruller (30. dec 2026: ikke vores app, ingen kort foran)
+  const SKAERME = ["t0", "t1", "t2", "t3"];
+  const STATISK = { d: ["arbejde-0-2x", "arbejde-1-2x", "arbejde-2-2x", "arbejde-3-2x"],
+                    m: ["arbejde-mobil-0-2x", "arbejde-mobil-1-2x", "arbejde-mobil-2-2x", "arbejde-mobil-3-2x"] };
 
   const rejse = document.getElementById("rejse");
   const scene = document.getElementById("scene");
@@ -709,7 +652,7 @@
   };
   // Laptopskærmen på mobil starter med det lille app-billede (srcset); det skarpe hentes bagefter, så zoomen er lige skarp
   const opgrader = () => {
-    const o = lagD.querySelector('img[data-s="overblik"]');
+    const o = lagD.querySelector('img[data-s="t0"]');
     if (!o.srcset || o.currentSrc.endsWith(o.getAttribute("src"))) return;
     klargoer(o.getAttribute("src")).then(() => { o.removeAttribute("srcset"); o.removeAttribute("sizes"); });
   };
@@ -727,7 +670,6 @@
   const produkt = document.getElementById("produkt");
   const punkter = [...document.querySelectorAll("#punkter li")];
   const statiskBillede = document.getElementById("statiskBillede");
-  const fokus = document.getElementById("fokus");
   // Zoomen styres af rullet og vises for alle, også ved reduceret bevægelse (Othman 15. okt 2026);
   // kun de små automatiske ting (prisen der ruller, afsnit der glider ind) slås fra i js/tallo.js.
   const stille = false;
@@ -794,7 +736,7 @@
       // Teksten øverst, panelet under den højeste af de fire tekstblokke; på tablets midtstillet og ikke for bredt
       tekstW = Math.min(vw - 40, 640); tekstX = Math.round((vw - tekstW) / 2); tekstY = navH + 14;
       produkt.style.width = tekstW + "px";
-      const py = Math.max(Math.round(vh * .26), tekstY + hoejesteTekst() + 24);
+      const py = tekstY + hoejesteTekst() + 20;
       const pw = Math.min(vw - 32, 520);
       // Aldrig højere end app-billedet, så menulinjen i bunden af appen ikke står midt i panelet med tom flade under
       panel = { x: Math.round((vw - pw) / 2), y: py, w: pw, h: Math.min(vh - py + 60, pw * APP.m.h / APP.m.w) };
@@ -817,16 +759,55 @@
     produkt.style.left = tekstX + "px";
     produkt.style.top = tekstY + "px";
     produkt.style.width = tekstW + "px";
-    // Kortene lægges midt i den synlige del af panelet
-    fokus.style.left = panel.x + "px";
-    fokus.style.top = panel.y + "px";
-    fokus.style.width = Math.min(panel.w, vw - panel.x) + "px";
-    fokus.style.height = Math.min(panel.h, vh - panel.y - (mobil ? 16 : 0)) + "px";
+  }
+
+  // Telefonen (30. dec 2026, Othman: zoomen, hvor computeren blev til en telefon, var grim, og der skete for meget):
+  // ingen zoom og intet formskifte. Fotoet kommer lidt nærmere og fader ud med computerens skærm; bagefter kommer listen
+  // i telefonformat op under én fast overskrift, og kun listen ændrer sig, mens man ruller.
+  function tegnMobil(p) {
+    const { C, hj, ox, oy, sw, sh, panel } = L;
+    const vaek = glid(.25, .55, p), ind = glid(.6, .95, p);
+    const zk = 1 + .08 * glid(0, .55, p);
+    const flytM = (pt) => [C[0] + zk * (pt[0] - C[0]), C[1] + zk * (pt[1] - C[1])];
+    const T = flytM([ox, oy]);
+    foto.style.transform = `translate(${T[0]}px,${T[1]}px) scale(${zk})`;
+    foto.style.opacity = 1 - vaek;
+    const fmtD = APP.d.w / APP.d.h, fmtM = APP.m.w / APP.m.h;
+    let kvad, bw, bh;
+    if (p < .6) {
+      // Computerens skærm på fotoet, med listen i computerformat
+      kvad = hj.map(flytM); bw = sw * zk; bh = sh * zk;
+      const wD = Math.max(bw, bh * fmtD);
+      lagD.style.cssText = `width:${wD}px;height:${wD / fmtD}px`;
+      lagD.style.opacity = 1; lagM.style.opacity = 0;
+      skaerm.style.opacity = 1 - vaek;
+      skaerm.style.borderRadius = "3px"; skaerm.style.boxShadow = "none";
+    } else {
+      const y = 40 * (1 - ind);
+      kvad = hjoerner(panel.x, panel.y + y, panel.w, panel.h); bw = panel.w; bh = panel.h;
+      lagM.style.cssText = `width:${panel.w}px;height:${panel.w / fmtM}px`;
+      lagD.style.opacity = 0; lagM.style.opacity = 1;
+      skaerm.style.opacity = ind;
+      skaerm.style.borderRadius = "18px";
+      skaerm.style.boxShadow = "0 0 0 1px rgba(22,20,29,.06), 0 30px 80px -30px rgba(22,20,29,.3)";
+    }
+    skaerm.style.width = bw + "px";
+    skaerm.style.height = bh + "px";
+    skaerm.style.transform = matrix3d(kvad, bw, bh);
+    const ud = glid(0, .3, p);
+    tekst.style.opacity = sloer.style.opacity = 1 - ud;
+    tekst.style.transform = `translateY(${-24 * ud}px)`;
+    tekst.style.visibility = ud >= 1 ? "hidden" : "visible";
+    produkt.style.opacity = ind;
+    produkt.style.transform = `translateY(${16 * (1 - ind)}px)`;
+    produkt.style.visibility = ind > 0 ? "visible" : "hidden";
+    produkt.style.pointerEvents = "none";
   }
 
   function tegn(s) {
     const { C, V, hj, mal, ox, oy, sw, sh, tw, th, kSlut, mobil, sc, panel, panelHj } = L;
     const p = klem(s / ZOOM), q = blod(klem((s - ZOOM) / OVER));
+    if (mobil) tegnMobil(p); else {
 
     // 1. Zoom fra foto ind i skærmen
     const e = fart(p);
@@ -876,6 +857,8 @@
     produkt.style.transform = `translateY(${16 * (1 - ind)}px)`;
     produkt.style.visibility = ind > 0 ? "visible" : "hidden";
     produkt.style.pointerEvents = ind > .5 ? "auto" : "none";
+    skaerm.style.opacity = "";
+    }
 
     // 2. Punkterne: scrollen fører gennem dem ét ad gangen; den lodrette streg ved det aktive viser hvor langt
     const t = Math.max(0, (s - START) / TRIN);
@@ -884,45 +867,9 @@
     punkter.forEach((li, i) => { li.firstElementChild.style.transform = `scaleY(${i === trin ? klem(t - trin) : 0})`; });
     document.querySelectorAll(".fremdrift [data-til]").forEach((e, i) => { e.style.setProperty("--f", i < trin ? 1 : i === trin ? klem(t - trin) : 0); e.classList.toggle("nu", i === trin); });
 
-    // Kortene vises først, når panelet står stille; så spiller det aktive forfra
-    const synlig = ind > .97;
-    if (synlig !== fokusSynlig) {
-      fokusSynlig = synlig;
-      fokus.classList.toggle("synlig", synlig);
-      visKort(synlig ? aktivt : -1);
-    }
   }
 
-  // Det levende kort for punkt i: glider frem, og tal, søjler og rækker spiller forfra
-  const kort = [...fokus.querySelectorAll(".fk")];
-  let fokusSynlig = false, taelling = 0;
-  function taelOp(el, nr) {
-    const til = parseFloat(el.dataset.tael), dec = +(el.dataset.dec || 0);
-    const fmt = (v) => v.toLocaleString("da-DK", { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    el.textContent = fmt(0);
-    setTimeout(() => {
-      const t0 = performance.now();
-      const trin = (nu) => {
-        if (nr !== taelling) return;
-        const t = Math.min(1, (nu - t0) / 900);
-        el.textContent = fmt(til * (1 - Math.pow(1 - t, 3)));
-        if (t < 1) requestAnimationFrame(trin);
-      };
-      requestAnimationFrame(trin);
-    }, +(el.dataset.forsink || 150));
-  }
-  function visKort(i) {
-    const nr = ++taelling;
-    kort.forEach((k) => { k.classList.toggle("vist", +k.dataset.trin === i); k.classList.remove("spil"); });
-    skaerm.classList.toggle("daempet", i >= 0);
-    const k = kort.find((x) => +x.dataset.trin === i);
-    if (!k) return;
-    void k.offsetWidth;
-    k.classList.add("spil");
-    k.querySelectorAll("[data-tael]").forEach((el) => taelOp(el, nr));
-  }
-
-  // Skift skærm bag kortet, så den slørede app passer til punktet
+  // Skift skærm, så listen passer til punktet
   let aktivt = -1;
   function vis(navn) {
     for (const lag of [lagD, lagM]) lag.querySelectorAll("img").forEach((img) => img.classList.toggle("vist", img.dataset.s === navn));
@@ -936,7 +883,6 @@
       return;
     }
     vis(SKAERME[i]);
-    if (fokusSynlig) visKort(i);
   }
 
   // Klik på et punkt: scroll derhen (eller skift billedet direkte, når der ikke zoomes)
