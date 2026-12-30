@@ -80,7 +80,7 @@ def strukturerede_data():
 # Forsidens største billeder hentes før skrifttypen og CSS'en: fotoet ses først overalt, app-billedet er det største på computer (LCP, 8. nov 2026)
 FORRANG_FORSIDE = """
 <link rel="preload" as="image" href="/billeder/top-foto.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp" fetchpriority="high" media="(min-width: 900px)">"""
+<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp?v=3" fetchpriority="high" media="(min-width: 900px)">"""
 
 
 # Mohammeds nummer (Othman 8. nov 2026): han tager den første snak
@@ -240,11 +240,11 @@ def pakkeblok(overskrift=True, taet=False):
         <ul class="ydelse-med">{med}</ul>
         <dl class="ydelse-aar">{aar}</dl>
       </div>
-      <p class="pakke-senere">Vores eget regnskabsprogram er på vej. <a href="/appen/">Læs om det</a></p>
       <div class="knapper">
         <a class="pille farve stor" href="/#kom">Bliv fri for regnskab</a>
         <a class="pille hvid stor" href="/priser/">Se hvad der er med</a>
       </div>
+      <p class="pakke-senere">Vores eget regnskabsprogram er på vej. <a href="/appen/">Læs om det</a></p>
     </div>
   </section>"""
 

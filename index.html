@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="image" href="/billeder/top-foto.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp" fetchpriority="high" media="(min-width: 900px)">
+<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp?v=3" fetchpriority="high" media="(min-width: 900px)">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/geist.woff2" crossorigin>
 <link rel="stylesheet" href="/css/tallo.css">
 <script>document.documentElement.classList.add("zoom"); if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("stille");</script>
@@ -373,10 +373,10 @@
 
         <div class="skaerm" id="skaerm" aria-hidden="true">
           <div class="lag d" id="lagD">
-            <picture><source media="(max-width: 899px)" srcset="/billeder/arbejde-lerred-0-1200.webp"><img data-s="t0" class="vist" src="/billeder/arbejde-0-2x.webp" data-src-m="/billeder/arbejde-lerred-0-3x.webp" alt="" width="2880" height="1800"></picture>
-            <img data-s="t1" data-src="/billeder/arbejde-1-2x.webp" data-src-m="/billeder/arbejde-lerred-1-3x.webp" alt="" width="2880" height="1800">
-            <img data-s="t2" data-src="/billeder/arbejde-2-2x.webp" data-src-m="/billeder/arbejde-lerred-2-3x.webp" alt="" width="2880" height="1800">
-            <img data-s="t3" data-src="/billeder/arbejde-3-2x.webp" data-src-m="/billeder/arbejde-lerred-3-3x.webp" alt="" width="2880" height="1800">
+            <picture><source media="(max-width: 899px)" srcset="/billeder/arbejde-lerred-0-1200.webp?v=3"><img data-s="t0" class="vist" src="/billeder/arbejde-0-2x.webp?v=3" data-src-m="/billeder/arbejde-lerred-0-3x.webp?v=3" alt="" width="2880" height="1800"></picture>
+            <img data-s="t1" data-src="/billeder/arbejde-1-2x.webp?v=3" data-src-m="/billeder/arbejde-lerred-1-3x.webp?v=3" alt="" width="2880" height="1800">
+            <img data-s="t2" data-src="/billeder/arbejde-2-2x.webp?v=3" data-src-m="/billeder/arbejde-lerred-2-3x.webp?v=3" alt="" width="2880" height="1800">
+            <img data-s="t3" data-src="/billeder/arbejde-3-2x.webp?v=3" data-src-m="/billeder/arbejde-lerred-3-3x.webp?v=3" alt="" width="2880" height="1800">
           </div>
           <div class="lag m" id="lagM">
           </div>
@@ -395,7 +395,7 @@
         </ol>
         <div class="fremdrift" aria-label="Trin"><button type="button" data-til="0" aria-label="Regningen kommer ind."></button><button type="button" data-til="1" aria-label="Vi bogfører den."></button><button type="button" data-til="2" aria-label="Vi indberetter momsen."></button></div>
         <figure class="statisk">
-          <img id="statiskBillede" src="/billeder/arbejde-3-2x.webp" alt="Du sendte tre regninger videre. Vi bogførte dem, tjekkede banken, indberettede momsen, holdt øje med fristerne, lavede årsrapporten og svarede, da du skrev." width="2880" height="1800" loading="lazy">
+          <img id="statiskBillede" src="/billeder/arbejde-3-2x.webp?v=3" alt="Du sendte tre regninger videre. Vi bogførte dem, tjekkede banken, indberettede momsen, holdt øje med fristerne, lavede årsrapporten og svarede, da du skrev." width="2880" height="1800" loading="lazy">
         </figure>
       </div>
     </div>
@@ -412,11 +412,11 @@
         <ul class="ydelse-med"><li>Ubegrænset antal bilag</li><li>Din egen revisor at skrive til</li><li>Ingen binding</li></ul>
         <dl class="ydelse-aar"><div><dt>Årsrapporten</dt><dd>6.000 kr. om året</dd></div><div><dt>Selvangivelse og løn</dt><dd>Tilkøb</dd></div></dl>
       </div>
-      <p class="pakke-senere">Vores eget regnskabsprogram er på vej. <a href="/appen/">Læs om det</a></p>
       <div class="knapper">
         <a class="pille farve stor" href="/#kom">Bliv fri for regnskab</a>
         <a class="pille hvid stor" href="/priser/">Se hvad der er med</a>
       </div>
+      <p class="pakke-senere">Vores eget regnskabsprogram er på vej. <a href="/appen/">Læs om det</a></p>
     </div>
   </section>
 <!-- pakker:slut -->
@@ -893,7 +893,7 @@
     aktivt = i;
     punkter.forEach((li, j) => { li.classList.toggle("aktiv", j === i); const b = li.querySelector("button"); if (j === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
     if (stille) {
-      statiskBillede.src = `/billeder/${STATISK[innerWidth < 900 ? "m" : "d"][i]}.webp`;
+      statiskBillede.src = `/billeder/${STATISK[innerWidth < 900 ? "m" : "d"][i]}.webp?v=3`;
       return;
     }
     vis(SKAERME[i]);
