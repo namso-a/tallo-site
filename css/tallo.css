@@ -612,7 +612,7 @@ html.stille .d-svg, html.stille .d-maerke { transition: none; }
   .nav-links { display: none; }
   .menu-knap { display: inline-flex; align-items: center; }
   .kort { grid-template-columns: 1fr; }
-  .par { grid-template-columns: minmax(0, 440px); gap: 56px; margin-top: 44px; padding: 0 28px; }
+  .par { grid-template-columns: minmax(0, 440px); gap: 56px; margin-top: 44px; padding: 0 20px; }
   .par.bred { gap: 56px; }
   .raek, .raek.vendt { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 96px; }
   .raek.vendt .raek-tekst { order: 0; }
@@ -683,7 +683,8 @@ html.stille .d-svg, html.stille .d-maerke { transition: none; }
 }
 @media (max-width: 699px) {
   :root { --nav: 64px; }
-  .nav { padding: 0 12px 0 16px; }
+  .nav { padding: 0 20px; }  /* samme 20 px kant som indholdet (Othman 30. dec 2026) */
+  .faq { width: calc(100% - 40px); }
   h1 { font-size: 34px; }
   .ingress { font-size: 16px; }
   .knapper { gap: 8px; margin-top: 22px; }

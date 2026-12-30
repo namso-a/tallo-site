@@ -27,7 +27,7 @@
 <link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp?v=4" fetchpriority="high" media="(min-width: 900px)">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/geist.woff2" crossorigin>
 <link rel="stylesheet" href="/css/tallo.css">
-<script>document.documentElement.classList.add("zoom"); if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("stille");</script>
+<script>document.documentElement.classList.add("zoom"); if (scrollY < 260) document.documentElement.classList.add("i-toppen"); if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("stille");</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AccountingService", "@id": "https://tallo.dk/#tallo", "name": "Tallo", "url": "https://tallo.dk/", "image": "https://tallo.dk/og.png", "logo": "https://tallo.dk/favicon-192.png", "vatID": "DK46951301", "description": "Revisor og bogføring til fast pris for enkeltmandsvirksomheder og ApS.", "address": {"@type": "PostalAddress", "postalCode": "8260", "addressLocality": "Viby J", "addressCountry": "DK"}, "areaServed": {"@type": "Country", "name": "Danmark"}, "sameAs": ["https://www.instagram.com/tallo_dk/", "https://www.facebook.com/tallo.dk/", "https://www.linkedin.com/company/tallo.dk/"], "makesOffer": [{"@type": "Offer", "name": "Med revisor", "availability": "https://schema.org/InStock", "url": "https://tallo.dk/priser/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1000, "priceCurrency": "DKK", "unitText": "MON", "valueAddedTaxIncluded": false}}]}, {"@type": "WebSite", "@id": "https://tallo.dk/#side", "url": "https://tallo.dk/", "name": "Tallo", "inLanguage": "da", "publisher": {"@id": "https://tallo.dk/#tallo"}}]}</script>
 <!-- hoved:slut -->
 <!-- Forrang for det største billede pr. skærm står i hoved() i vaerktoej/undersider.py -->
@@ -113,6 +113,8 @@
   .moms-total b { font-size: 30px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 
   .os { padding: 180px 0 40px; text-align: center; }
+  .nav-hoejre .pille.farve { transition: opacity .25s, visibility .25s; }
+  html.i-toppen .nav-hoejre .pille.farve { opacity: 0; visibility: hidden; }
   .os h2 { font-size: var(--t-h2); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
   .os .ingress { margin-top: 12px; }
   /* Tilmeldingen: tre trin i et kort i appens stil; hvert trin får et flueben, og stregen mellem dem fyldes */
@@ -181,11 +183,11 @@
     .punkter button { padding: 10px 0; font-size: 18px; }
     .fk { width: calc(100% - 24px); padding: 20px 22px; }
     .fk-tal { font-size: 36px; }
-    .os { padding-top: 120px; }
+    .os { padding-top: 96px; }  /* 120 px mellem alle afsnit på telefonen */
     .os h2 { padding: 0 20px; }
-    .kom { padding: 170px 0 140px; }
+    .kom { padding: 80px 0 112px; }
     .kom-gitter { grid-template-columns: minmax(0, 1fr); margin-top: 36px; padding: 0 12px; }
-    .kom-gitter { padding: 0 16px; }
+    .kom-gitter { padding: 0 20px; }
     .mail-linje { height: 60px; }
     .mail-linje input { padding-left: 18px; }
     .send-knap { width: 48px; height: 48px; }
@@ -930,6 +932,9 @@
   nuS = maalS = position();
   tegn(nuS);
   addEventListener("resize", () => { maal(); tegn(nuS); });
+  // Toppen har selv "Bliv fri for regnskab"; menulinjens knap vises først, når de knapper er væk (Othman 30. dec 2026)
+  const toppen = () => document.documentElement.classList.toggle("i-toppen", scrollY < rejse.offsetTop + 260);
+  toppen(); addEventListener("scroll", toppen, { passive: true });
   addEventListener("scroll", vaek, { passive: true });
 })();
 </script>
