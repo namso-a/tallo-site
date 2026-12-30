@@ -219,7 +219,7 @@
   .udtalelser[data-antal="1"] .spor-knapper { display: none; }
   .udtalelser[data-antal="1"] .spor-hoved { justify-content: center; text-align: center; }
 
-  .spor { --kant: max(32px, calc((100vw - 1120px) / 2)); display: flex; gap: 24px; margin-top: 40px; padding: 24px var(--kant) 48px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--kant); scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+  .spor { --kant: max(32px, calc((100vw - 1120px) / 2)); display: flex; gap: 24px; margin-top: 40px; padding: 24px var(--kant) 48px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--kant); scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; align-items: flex-start; }
   .spor::-webkit-scrollbar { display: none; }
   .spor.traekker { cursor: grabbing; scroll-snap-type: none; }
   .spor.traekker * { pointer-events: none; user-select: none; }
@@ -228,7 +228,7 @@
 
   /* Snap sker på figuren; skalering og falmning på kortet indeni, ellers flytter skaleringen snap-punktet */
   .udtalelse { flex: none; width: min(760px, calc(100vw - 64px)); margin: 0; scroll-snap-align: start; }
-  .u-kort { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: center; height: 100%; padding: 32px 36px 32px 32px; border-radius: 28px; background: #f5f4f8;
+  .u-kort { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: center; padding: 32px 36px 32px 32px; border-radius: 28px; background: #f5f4f8;
     transform: scale(var(--s, 1)); opacity: var(--o, 1); transform-origin: center; }
   .u-foto { aspect-ratio: 4 / 5; border-radius: 18px; background: #eeedf3; box-shadow: 0 24px 44px -26px rgba(22,20,29,.4); transform: rotate(-2.5deg); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
   .u-foto img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
@@ -237,6 +237,12 @@
   .u-fremhaev .ord { display: inline-block; }
   .u-hele { margin: 14px 0 0; }
   .u-hele p { font-size: 15.5px; line-height: 1.55; color: var(--daempet); text-wrap: pretty; }
+  /* 30. dec 2026 (Othman): kortene var lige høje, og Kims lange tekst gav tomt rum på de andre. Nu er hvert kort
+     sin egen højde, og en lang anbefaling står forkortet med "Læs hele" (hele teksten er stadig i siden) */
+  .u-hele.lang p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  .u-hele.lang.hel p { display: block; -webkit-line-clamp: unset; line-clamp: none; }
+  .u-mere { margin-top: 6px; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 560; color: var(--blaa); cursor: pointer; }
+  .u-mere:hover { text-decoration: underline; text-underline-offset: 3px; }
   .u-navn { display: flex; flex-direction: column; margin-top: 18px; font-size: 14px; color: var(--daempet); }
   .u-navn b { font-size: 16px; font-weight: 560; color: var(--blaek); }
 
@@ -263,6 +269,8 @@
     .u-fremhaev { margin-top: 14px; font-size: 25px; }
     .udtalelse.aaben .u-kort { align-content: center; padding: 24px; }
     .u-hele p { font-size: 15px; }
+    .u-hele.lang p { -webkit-line-clamp: 7; line-clamp: 7; }
+    .udtalelse.aaben .u-kort { min-height: 320px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .js-u .udtalelse .u-foto, .js-u .u-fremhaev .ord { transition: none; }
@@ -421,7 +429,8 @@
         <div class="u-tekst">
           <span class="app-pille ok">Enkeltopgave</span>
           <p class="u-fremhaev" aria-hidden="true">»Arbejdet har været første klasses.«</p>
-          <blockquote class="u-hele"><p>»Othman fra Tallo har rådgivet os om en koncernintern overdragelsesaftale mellem vores driftsselskab og vores Holdingselskab, begge anpartsselskaber. I den forbindelse har han udarbejdet samtlige dokumenter til værdiansættelse og de nødvendige ejerbeslutninger samt vurderet momsen og bogført overdragelsen i begge selskaber. Arbejdet har været første klasses. Alt har været skrevet tydeligt og velstruktureret, så det har været nemt at læse og forstå.«</p></blockquote>
+          <blockquote class="u-hele lang" id="kim-tekst"><p>»Othman fra Tallo har rådgivet os om en koncernintern overdragelsesaftale mellem vores driftsselskab og vores Holdingselskab, begge anpartsselskaber. I den forbindelse har han udarbejdet samtlige dokumenter til værdiansættelse og de nødvendige ejerbeslutninger samt vurderet momsen og bogført overdragelsen i begge selskaber. Arbejdet har været første klasses. Alt har været skrevet tydeligt og velstruktureret, så det har været nemt at læse og forstå.«</p></blockquote>
+          <button type="button" class="u-mere" aria-expanded="false" aria-controls="kim-tekst">Læs hele</button>
           <figcaption class="u-navn"><b>Kim Ulrik Schaumann</b>Stifter af Voluntier</figcaption>
         </div>
       </div></figure>
@@ -943,6 +952,13 @@
   const n = kort.length;
   const trin = () => kort[0].offsetWidth + parseFloat(getComputedStyle(spor).columnGap || 0);
   const K = Math.max(1, Math.ceil(innerWidth / (n * trin())));          // sæt kopier på hver side, så skærmen er fyldt
+  document.getElementById("spor").addEventListener("click", (e) => {
+    const knap = e.target.closest(".u-mere");
+    if (!knap) return;
+    const hel = knap.previousElementSibling.classList.toggle("hel");
+    knap.setAttribute("aria-expanded", hel);
+    knap.textContent = hel ? "Vis mindre" : "Læs hele";
+  });
   const kopi = (k) => { const c = k.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.inert = true; c.classList.add("kopi", "set"); return c; };
   for (let j = 0; j < K; j++) {
     kort.slice().reverse().forEach((k) => spor.prepend(kopi(k)));
@@ -991,7 +1007,7 @@
   // Træk med musen (touch og trackpad ruller selv)
   let x0 = 0, s0 = 0, flyttet = 0;
   spor.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("button, a")) return;   // knapper i kortet skal kunne klikkes
     traek = true; flyttet = 0; x0 = e.clientX; s0 = spor.scrollLeft; spor.setPointerCapture(e.pointerId);
   });
   spor.addEventListener("pointermove", (e) => {
