@@ -226,7 +226,7 @@ def pakkeblok(overskrift=True, taet=False):
     Øverst prisen om måneden for bogføring og moms; nederst i samme kort det, der kommer én gang om året,
     og tilkøb. Tallet tæller op, når det kommer frem (js/tallo.js, [data-tael])."""
     h2 = '\n      <h2>Fast pris.</h2>' if overskrift else ""
-    med = "".join(f"<li>{p}</li>" for p in ["Vi bogfører alt", "Vi indberetter momsen", "Din egen revisor at skrive til"])
+    med = "".join(f"<li>{p}</li>" for p in ["Ubegrænset antal bilag", "Din egen revisor at skrive til", "Ingen binding"])
     aar = "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [
         ("Årsrapporten", "6.000 kr. om året"),
         ("Selvangivelse og løn", "Tilkøb"),

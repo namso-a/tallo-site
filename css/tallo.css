@@ -819,14 +819,14 @@ h1, .side-top h1, .udsagn h2 { font-size: var(--t-h1); font-weight: 500; line-he
 }
 
 /* Pakkeblokken: én ydelse i ét kort (30. dec 2026) */
-.ydelse { width: min(520px, calc(100% - 40px)); margin: 52px auto 0; text-align: center; }  /* uden kasse (Othman 30. dec 2026) */
+.ydelse { width: min(520px, calc(100% - 40px)); margin: 52px auto 0; text-align: left; }  /* én venstre kant (Othman 30. dec 2026: ulige margin) */  /* uden kasse (Othman 30. dec 2026) */
 
 .ydelse-navn { font-size: 18px; font-weight: 560; color: var(--blaek); }  /* så 1.000 kr. ikke læses som prisen på årsrapporten */
 .ydelse-navn + .stortal-tal { margin-top: 4px; }
 .stortal-tal { font-size: clamp(72px, 6.5vw, 96px); font-weight: 500; line-height: 1.2; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--blaa); }
 .stortal-kr { margin-left: .32em; font-size: .3em; font-weight: 500; letter-spacing: 0; }
 .stortal-md { margin-top: 2px; font-size: 15px; color: var(--daempet); }
-.ydelse-med { display: flex; flex-direction: column; gap: 6px; width: fit-content; list-style: none; margin: 26px auto 0; padding: 0; text-align: left; }
+.ydelse-med { display: flex; flex-direction: column; gap: 6px; list-style: none; margin: 26px 0 0; padding: 0; }
 .ydelse-med li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.45; color: var(--blaek); }
 .ydelse-med li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 11px; height: 6px; border-left: 2px solid var(--blaa); border-bottom: 2px solid var(--blaa); transform: rotate(-45deg); }
 .ydelse-aar { margin: 34px 0 0; text-align: left; }
@@ -834,7 +834,10 @@ h1, .side-top h1, .udsagn h2 { font-size: var(--t-h1); font-weight: 500; line-he
 .ydelse-aar dt { font-size: 16px; color: var(--blaek); }
 .ydelse-aar dd { margin: 0; font-size: 16px; font-weight: 560; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pakke-senere { margin-top: 32px; text-align: center; font-size: 15px; color: var(--daempet); }
+.pakker .pakke-senere, .pakker .ydelse ~ .knapper { width: min(520px, calc(100% - 40px)); margin-left: auto; margin-right: auto; text-align: left; justify-content: flex-start; }
 .pakke-senere a { color: var(--blaa); text-underline-offset: 4px; text-decoration-color: rgba(75,58,166,.35); }
 @media (max-width: 760px) {
   .ydelse-aar dt, .ydelse-aar dd { font-size: 15px; }
+  .pakker .ydelse ~ .knapper .pille { flex: 1 1 100%; }
 }
+.pakker .felt > h2 { width: min(520px, calc(100% - 40px)); margin-left: auto; margin-right: auto; text-align: left; }  /* samme venstre kant som prisen */
