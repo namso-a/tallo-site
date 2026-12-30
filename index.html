@@ -501,7 +501,7 @@
           <label><input type="radio" name="pakke" value="bogholder" checked> Med revisor, 1.000 kr. om måneden</label>
           <label><input type="radio" name="pakke" value="selv"> Venteliste til vores eget regnskabsprogram</label>
         </fieldset>
-        <p class="pakkelinje"><b id="pakkeNavn" data-bogholder="Med revisor" data-selv="Vores eget program">Med revisor</b> <span id="pakkePris" data-bogholder="1.000 kr. om måneden, fast." data-selv="Vi skriver til dig, når det åbner.">1.000 kr. om måneden, fast.</span></p>
+        <p class="pakkelinje" hidden><b id="pakkeNavn" data-bogholder="Med revisor" data-selv="Vores eget program">Med revisor</b> <span id="pakkePris" data-bogholder="1.000 kr. om måneden, fast." data-selv="Vi skriver til dig, når det åbner.">1.000 kr. om måneden, fast.</span></p>
         <p class="formular-status" role="status" aria-live="polite"></p>
       </form>
 
@@ -591,6 +591,8 @@
   const opdaterKnap = () => {
     sendKnap.setAttribute("aria-label", sendKnap.dataset[pakkeNu()]);
     foelger.forEach((el) => { el.textContent = el.dataset[pakkeNu()]; });
+    // 30. dec 2026 (Othman): linjen "Med revisor 1.000 kr. om måneden, fast." er fjernet; den står kun for ventelisten
+    foelger[0].parentElement.hidden = pakkeNu() === "bogholder";
   };
   const forvalgt = new URLSearchParams(location.search).get("pakke");
   if (forvalgt === "selv" || forvalgt === "bogholder") tilmeld.querySelector(`input[name="pakke"][value="${forvalgt}"]`).checked = true;
