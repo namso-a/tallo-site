@@ -288,11 +288,11 @@
   @keyframes saetning-ind { from { opacity: 0; transform: translateY(14px); } }
   .punkter li.aktiv { min-height: 2.16em; font-size: clamp(40px, 3.6vw, 54px); }  /* to linjer, så stregen står fast */
   .fremdrift { width: 170px; margin-top: 28px; }
-  /* Telefonen (30. dec 2026): én fast overskrift, ingen skiftende sætninger; kun listen ændrer sig */
-  @media (max-width: 899px) {
-    html.zoom .produkt h2 { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; font-size: 30px; line-height: 1.1; letter-spacing: -.03em; }
-    html.zoom .punkter, html.zoom .fremdrift { display: none; }
-  }
+  /* 30. dec 2026 (Othman: ingen visuel hierarki, når både sætningen og listen skifter): én fast overskrift,
+     ingen skiftende sætninger og streger; kun listen ændrer sig, mens man ruller. Gælder computer og telefon. */
+  html.zoom .produkt h2 { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; font-size: clamp(40px, 3.6vw, 54px); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+  html.zoom .punkter, html.zoom .fremdrift { display: none; }
+  @media (max-width: 899px) { html.zoom .produkt h2 { font-size: 30px; line-height: 1.1; } }
 </style>
 <style>
   .punkter .saa { color: #4b3aa6; }
@@ -448,7 +448,7 @@
           <div class="foto-kort"><img src="/billeder/othman.webp" alt="Othman Ajjawi" width="400" height="400" loading="lazy"></div>
         </div>
         <h3>Othman Ajjawi</h3>
-        <p class="rolle">Revisor og teknik</p>
+        <p class="rolle">Revisor</p>
         <p class="om">Othman har en kandidatgrad i erhvervsøkonomi og arbejder til daglig med økonomi, data og AI.</p>
       </div>
       <div class="person">

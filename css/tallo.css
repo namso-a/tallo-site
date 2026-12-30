@@ -819,7 +819,7 @@ h1, .side-top h1, .udsagn h2 { font-size: var(--t-h1); font-weight: 500; line-he
 }
 
 /* Pakkeblokken: én ydelse i ét kort (30. dec 2026) */
-.ydelse { width: min(600px, calc(100% - 40px)); margin: 52px auto 0; padding: 40px 48px 12px; border-radius: 28px; background: #fff; box-shadow: inset 0 0 0 1px var(--lineal), 0 30px 70px -40px rgba(22,20,29,.25); text-align: center; }
+.ydelse { width: min(520px, calc(100% - 40px)); margin: 52px auto 0; text-align: center; }  /* uden kasse (Othman 30. dec 2026) */
 .ydelse-status { margin: 0 0 6px; }
 .stortal-tal { font-size: clamp(72px, 6.5vw, 96px); font-weight: 500; line-height: 1.2; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--blaa); }
 .stortal-kr { margin-left: .32em; font-size: .3em; font-weight: 500; letter-spacing: 0; }
@@ -834,6 +834,5 @@ h1, .side-top h1, .udsagn h2 { font-size: var(--t-h1); font-weight: 500; line-he
 .pakke-senere { margin-top: 32px; text-align: center; font-size: 15px; color: var(--daempet); }
 .pakke-senere a { color: var(--blaa); text-underline-offset: 4px; text-decoration-color: rgba(75,58,166,.35); }
 @media (max-width: 760px) {
-  .ydelse { padding: 32px 22px 6px; border-radius: 24px; }
   .ydelse-aar dt, .ydelse-aar dd { font-size: 15px; }
 }
