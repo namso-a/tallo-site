@@ -370,7 +370,7 @@
       </div>
 
       <div class="produkt" id="produkt">
-        <h2 aria-hidden="true">Du skal ikke kunne regnskab.</h2>
+        <h2>Du gør én ting.<br>Vi gør resten.</h2>
         <ol class="punkter" id="punkter">
           <li class="aktiv"><span class="linje"></span><button type="button" data-trin="0" aria-current="step">Regningen kommer ind.</button></li>
           <li><span class="linje"></span><button type="button" data-trin="1">Vi bogfører den.</button></li>
@@ -379,7 +379,7 @@
         </ol>
         <div class="fremdrift" aria-label="Trin"><button type="button" data-til="0" aria-label="Regningen kommer ind."></button><button type="button" data-til="1" aria-label="Vi bogfører den."></button><button type="button" data-til="2" aria-label="Vi indberetter momsen."></button></div>
         <figure class="statisk">
-          <img id="statiskBillede" src="/billeder/arbejde-3-2x.webp" alt="Decembers liste: regningerne er bogført, momsen er indberettet, og årsrapporten er planlagt. Du skal ikke gøre noget." width="2880" height="1800" loading="lazy">
+          <img id="statiskBillede" src="/billeder/arbejde-3-2x.webp" alt="Du sendte tre regninger videre. Vi bogførte dem, tjekkede banken, indberettede momsen, holdt øje med fristerne, lavede årsrapporten og svarede, da du skrev." width="2880" height="1800" loading="lazy">
         </figure>
       </div>
     </div>
@@ -631,7 +631,7 @@
   const PUNKTER = 4;   // tre trin og afslutningen
   const START = ZOOM + OVER;
   // Skærmbillederne (decembers liste, .tmp/status/arbejde.html): desktop er 1440 × 900 med en 264 px sidebjælke, mobil 390 × 844
-  const APP = { d: { w: 1440, h: 900, side: 264 }, m: { w: 390, h: 844 } };
+  const APP = { d: { w: 1440, h: 900, side: 340 }, m: { w: 390, h: 844 } };
   // Listen bliver klaret trin for trin, mens man ruller (30. dec 2026: ikke vores app, ingen kort foran)
   const SKAERME = ["t0", "t1", "t2", "t3"];
   const STATISK = { d: ["arbejde-0-2x", "arbejde-1-2x", "arbejde-2-2x", "arbejde-3-2x"],
@@ -759,7 +759,7 @@
   // Telefonen (30. dec 2026, Othman: toppen og listen skal hænge sammen): man zoomer ind i computerens skærm, til
   // listens kolonne (KOL, i lærredets pixel) fylder telefonens bredde. Ét billede hele vejen, ingen formskifte;
   // resten af skærmen glider ud over kanterne. Overskriften står fast, og kun listen ændrer sig.
-  const KOL = { x: 328, w: 390, y: 0 };
+  const KOL = { x: 525, w: 390, y: 0 };
   function tegnMobil(p) {
     const { C, hj, ox, oy, sw, sh, panel } = L;
     const k1 = panel.w / KOL.w;
