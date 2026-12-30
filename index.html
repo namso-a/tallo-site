@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="image" href="/billeder/top-foto.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp?v=3" fetchpriority="high" media="(min-width: 900px)">
+<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp?v=4" fetchpriority="high" media="(min-width: 900px)">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/geist.woff2" crossorigin>
 <link rel="stylesheet" href="/css/tallo.css">
 <script>document.documentElement.classList.add("zoom"); if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("stille");</script>
@@ -256,6 +256,8 @@
   .udtalelse.aaben .u-kort { grid-template-columns: minmax(0, 1fr); align-content: center; padding: 40px; background: #fff; box-shadow: inset 0 0 0 1px var(--lineal); }
   .udtalelse.aaben .u-fremhaev { max-width: 14em; }
   .udtalelse.aaben .pille { margin-top: 24px; }
+  .udtalelse.aaben { align-self: stretch; display: flex; }  /* lige så høj som den højeste anbefaling (Othman 30. dec 2026) */
+  .udtalelse.aaben .u-kort { flex: 1; }
 
   @media (max-width: 760px) {
     .udtalelser { padding-top: 96px; }
@@ -373,10 +375,10 @@
 
         <div class="skaerm" id="skaerm" aria-hidden="true">
           <div class="lag d" id="lagD">
-            <picture><source media="(max-width: 899px)" srcset="/billeder/arbejde-lerred-0-1200.webp?v=3"><img data-s="t0" class="vist" src="/billeder/arbejde-0-2x.webp?v=3" data-src-m="/billeder/arbejde-lerred-0-3x.webp?v=3" alt="" width="2880" height="1800"></picture>
-            <img data-s="t1" data-src="/billeder/arbejde-1-2x.webp?v=3" data-src-m="/billeder/arbejde-lerred-1-3x.webp?v=3" alt="" width="2880" height="1800">
-            <img data-s="t2" data-src="/billeder/arbejde-2-2x.webp?v=3" data-src-m="/billeder/arbejde-lerred-2-3x.webp?v=3" alt="" width="2880" height="1800">
-            <img data-s="t3" data-src="/billeder/arbejde-3-2x.webp?v=3" data-src-m="/billeder/arbejde-lerred-3-3x.webp?v=3" alt="" width="2880" height="1800">
+            <picture><source media="(max-width: 899px)" srcset="/billeder/arbejde-lerred-0-1200.webp?v=4"><img data-s="t0" class="vist" src="/billeder/arbejde-0-2x.webp?v=4" data-src-m="/billeder/arbejde-lerred-0-3x.webp?v=4" alt="" width="2880" height="1800"></picture>
+            <img data-s="t1" data-src="/billeder/arbejde-1-2x.webp?v=4" data-src-m="/billeder/arbejde-lerred-1-3x.webp?v=4" alt="" width="2880" height="1800">
+            <img data-s="t2" data-src="/billeder/arbejde-2-2x.webp?v=4" data-src-m="/billeder/arbejde-lerred-2-3x.webp?v=4" alt="" width="2880" height="1800">
+            <img data-s="t3" data-src="/billeder/arbejde-3-2x.webp?v=4" data-src-m="/billeder/arbejde-lerred-3-3x.webp?v=4" alt="" width="2880" height="1800">
           </div>
           <div class="lag m" id="lagM">
           </div>
@@ -395,7 +397,7 @@
         </ol>
         <div class="fremdrift" aria-label="Trin"><button type="button" data-til="0" aria-label="Regningen kommer ind."></button><button type="button" data-til="1" aria-label="Vi bogfører den."></button><button type="button" data-til="2" aria-label="Vi indberetter momsen."></button></div>
         <figure class="statisk">
-          <img id="statiskBillede" src="/billeder/arbejde-3-2x.webp?v=3" alt="Du sendte tre regninger videre. Vi bogførte dem, tjekkede banken, indberettede momsen, holdt øje med fristerne, lavede årsrapporten og svarede, da du skrev." width="2880" height="1800" loading="lazy">
+          <img id="statiskBillede" src="/billeder/arbejde-3-2x.webp?v=4" alt="Du sendte tre regninger videre. Vi bogførte dem, tjekkede banken, indberettede momsen, holdt øje med fristerne, lavede årsrapporten og svarede, da du skrev." width="2880" height="1800" loading="lazy">
         </figure>
       </div>
     </div>
@@ -416,7 +418,7 @@
         <a class="pille farve stor" href="/#kom">Bliv fri for regnskab</a>
         <a class="pille hvid stor" href="/priser/">Se hvad der er med</a>
       </div>
-      <p class="pakke-senere">Vores eget regnskabsprogram er på vej. <a href="/appen/">Læs om det</a></p>
+      <p class="pakke-senere">Vores eget regnskabsprogram er på vej.<br><a href="/appen/">Læs om det</a></p>
     </div>
   </section>
 <!-- pakker:slut -->
@@ -649,7 +651,7 @@
   const PUNKTER = 4;   // tre trin og afslutningen
   const START = ZOOM + OVER;
   // Skærmbillederne (decembers liste, .tmp/status/arbejde.html): desktop er 1440 × 900 med en 264 px sidebjælke, mobil 390 × 844
-  const APP = { d: { w: 1440, h: 900, side: 340 }, m: { w: 390, h: 844 } };
+  const APP = { d: { w: 1440, h: 900, side: 316, top: 44 }, m: { w: 390, h: 844 } };
   // Listen bliver klaret trin for trin, mens man ruller (30. dec 2026: ikke vores app, ingen kort foran)
   const SKAERME = ["t0", "t1", "t2", "t3"];
   const STATISK = { d: ["arbejde-0-2x", "arbejde-1-2x", "arbejde-2-2x", "arbejde-3-2x"],
@@ -777,7 +779,7 @@
   // Telefonen (30. dec 2026, Othman: toppen og listen skal hænge sammen): man zoomer ind i computerens skærm, til
   // listens kolonne (KOL, i lærredets pixel) fylder telefonens bredde. Ét billede hele vejen, ingen formskifte;
   // resten af skærmen glider ud over kanterne. Overskriften står fast, og kun listen ændrer sig.
-  const KOL = { x: 525, w: 390, y: 130 };
+  const KOL = { x: 525, w: 390, y: 300 };
   function tegnMobil(p) {
     const { C, hj, ox, oy, sw, sh, panel } = L;
     const k1 = panel.w / KOL.w;
@@ -849,12 +851,12 @@
     // Lagene: dækker skærmen under zoomen; i panelet vises appen i skala sc, og sidebjælken glider ud til venstre
     const daek = (fmt) => Math.max(bw, bh * fmt);
     const fmtD = APP.d.w / APP.d.h, fmtM = APP.m.w / APP.m.h;
-    let wD = daek(fmtD), xD = 0, wM = daek(fmtM), xM = (bw - wM) / 2;
+    let wD = daek(fmtD), xD = 0, yD = 0, wM = daek(fmtM), xM = (bw - wM) / 2;
     if (q > 0) {
-      wD = lerp(tw, APP.d.w * sc, q); xD = lerp(0, -APP.d.side * sc, q);
+      wD = lerp(tw, APP.d.w * sc, q); xD = lerp(0, -APP.d.side * sc, q); yD = lerp(0, -APP.d.top * sc, q);
       wM = lerp(tw, APP.m.w * sc, q); xM = 0;
     }
-    lagD.style.cssText = `width:${wD}px;height:${wD / fmtD}px;transform:translateX(${xD}px)`;
+    lagD.style.cssText = `width:${wD}px;height:${wD / fmtD}px;transform:translate(${xD}px,${yD}px)`;
     lagM.style.cssText = `width:${wM}px;height:${wM / fmtM}px;transform:translateX(${xM}px)`;
     // Mobil: desktopbilledet fader ud til appens tomme flade, mens skærmen skifter form, og først derefter
     // fader mobilbilledet ind. Et krydsfade viste de to layouts oven i hinanden.
@@ -893,7 +895,7 @@
     aktivt = i;
     punkter.forEach((li, j) => { li.classList.toggle("aktiv", j === i); const b = li.querySelector("button"); if (j === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
     if (stille) {
-      statiskBillede.src = `/billeder/${STATISK[innerWidth < 900 ? "m" : "d"][i]}.webp?v=3`;
+      statiskBillede.src = `/billeder/${STATISK[innerWidth < 900 ? "m" : "d"][i]}.webp?v=4`;
       return;
     }
     vis(SKAERME[i]);
