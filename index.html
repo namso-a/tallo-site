@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="image" href="/billeder/top-foto.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp" fetchpriority="high" media="(min-width: 768px)">
+<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp" fetchpriority="high" media="(min-width: 900px)">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/geist.woff2" crossorigin>
 <link rel="stylesheet" href="/css/tallo.css">
 <script>document.documentElement.classList.add("zoom"); if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("stille");</script>
@@ -292,7 +292,7 @@
      ingen skiftende sætninger og streger; kun listen ændrer sig, mens man ruller. Gælder computer og telefon. */
   html.zoom .produkt h2 { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; font-size: clamp(40px, 3.6vw, 54px); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
   html.zoom .punkter, html.zoom .fremdrift { display: none; }
-  @media (max-width: 899px) { html.zoom .produkt h2 { font-size: 30px; line-height: 1.1; } }
+  @media (max-width: 899px) { html.zoom .produkt h2 { font-size: 30px; line-height: 1.1; } html.zoom .top-tekst { z-index: 2; } }
 </style>
 <style>
   .punkter .saa { color: #4b3aa6; }
@@ -348,7 +348,7 @@
 
         <div class="top-tekst" id="tekst">
           <h1>Du skal ikke kunne regnskab.</h1>
-          <p class="ingress">Du startede ikke virksomheden for at bogføre. Det gør vi, og vi indberetter momsen. 1.000 kr. om måneden, fast pris.</p>
+          <p class="ingress">Du startede ikke virksomheden for at bogføre.<br>Det gjorde vi.</p>
           <div class="knapper">
             <a class="pille farve" href="#kom">Bliv fri for regnskab</a>
             <a class="pille glas" href="#kom">Hellere en snak?</a>
@@ -357,16 +357,12 @@
 
         <div class="skaerm" id="skaerm" aria-hidden="true">
           <div class="lag d" id="lagD">
-            <img data-s="t0" class="vist" src="/billeder/arbejde-0-2x.webp" srcset="/billeder/arbejde-0-1200.webp 1200w, /billeder/arbejde-0-2x.webp 2880w" sizes="(max-width: 767px) 400px, 1440px" alt="" width="2880" height="1800">
-            <img data-s="t1" data-src="/billeder/arbejde-1-2x.webp" alt="" width="2880" height="1800">
-            <img data-s="t2" data-src="/billeder/arbejde-2-2x.webp" alt="" width="2880" height="1800">
-            <img data-s="t3" data-src="/billeder/arbejde-3-2x.webp" alt="" width="2880" height="1800">
+            <picture><source media="(max-width: 899px)" srcset="/billeder/arbejde-lerred-0-1200.webp"><img data-s="t0" class="vist" src="/billeder/arbejde-0-2x.webp" data-src-m="/billeder/arbejde-lerred-0-3x.webp" alt="" width="2880" height="1800"></picture>
+            <img data-s="t1" data-src="/billeder/arbejde-1-2x.webp" data-src-m="/billeder/arbejde-lerred-1-3x.webp" alt="" width="2880" height="1800">
+            <img data-s="t2" data-src="/billeder/arbejde-2-2x.webp" data-src-m="/billeder/arbejde-lerred-2-3x.webp" alt="" width="2880" height="1800">
+            <img data-s="t3" data-src="/billeder/arbejde-3-2x.webp" data-src-m="/billeder/arbejde-lerred-3-3x.webp" alt="" width="2880" height="1800">
           </div>
           <div class="lag m" id="lagM">
-            <img data-s="t0" class="vist" data-src="/billeder/arbejde-mobil-0-2x.webp" alt="" width="780" height="1688">
-            <img data-s="t1" data-src="/billeder/arbejde-mobil-1-2x.webp" alt="" width="780" height="1688">
-            <img data-s="t2" data-src="/billeder/arbejde-mobil-2-2x.webp" alt="" width="780" height="1688">
-            <img data-s="t3" data-src="/billeder/arbejde-mobil-3-2x.webp" alt="" width="780" height="1688">
           </div>
           <span class="daemp"></span>
         </div>
@@ -374,7 +370,7 @@
       </div>
 
       <div class="produkt" id="produkt">
-        <h2>Fra regning til moms.</h2>
+        <h2 aria-hidden="true">Du skal ikke kunne regnskab.</h2>
         <ol class="punkter" id="punkter">
           <li class="aktiv"><span class="linje"></span><button type="button" data-trin="0" aria-current="step">Regningen kommer ind.</button></li>
           <li><span class="linje"></span><button type="button" data-trin="1">Vi bogfører den.</button></li>
@@ -630,7 +626,7 @@
   // Listen bliver klaret trin for trin, mens man ruller (30. dec 2026: ikke vores app, ingen kort foran)
   const SKAERME = ["t0", "t1", "t2", "t3"];
   const STATISK = { d: ["arbejde-0-2x", "arbejde-1-2x", "arbejde-2-2x", "arbejde-3-2x"],
-                    m: ["arbejde-mobil-0-2x", "arbejde-mobil-1-2x", "arbejde-mobil-2-2x", "arbejde-mobil-3-2x"] };
+                    m: ["arbejde-0-2x", "arbejde-1-2x", "arbejde-2-2x", "arbejde-3-2x"] };
 
   const rejse = document.getElementById("rejse");
   const scene = document.getElementById("scene");
@@ -647,13 +643,15 @@
     if (!maaHente) { venter.add(lag); return; }
     lag.dataset.hentet = "1";
     // Ét ad gangen og pakket ud i baggrunden (decode), før det sættes ind, så det ikke giver en lang opgave på hovedtråden
-    [...lag.querySelectorAll("img[data-src]")].reduce((kaede, i) => kaede.then(() => klargoer(i.dataset.src).then(() => { i.src = i.dataset.src; })), Promise.resolve());
+    const kilde = (i) => (innerWidth < 900 && i.dataset.srcM) || i.dataset.src;
+    [...lag.querySelectorAll("img[data-src]")].reduce((kaede, i) => kaede.then(() => klargoer(kilde(i)).then(() => { i.src = kilde(i); })), Promise.resolve());
   };
-  // Laptopskærmen på mobil starter med det lille app-billede (srcset); det skarpe hentes bagefter, så zoomen er lige skarp
+  // Laptopskærmen på telefonen starter med et lille lærred (<source>); det skarpe hentes bagefter, så zoomen ender skarp
   const opgrader = () => {
-    const o = lagD.querySelector('img[data-s="t0"]');
-    if (!o.srcset || o.currentSrc.endsWith(o.getAttribute("src"))) return;
-    klargoer(o.getAttribute("src")).then(() => { o.removeAttribute("srcset"); o.removeAttribute("sizes"); });
+    if (innerWidth >= 900) return;
+    const o = lagD.querySelector('img[data-s="t0"]'), k = lagD.querySelector("source");
+    if (!k || o.currentSrc.endsWith(o.dataset.srcM)) return;
+    klargoer(o.dataset.srcM).then(() => { k.srcset = o.dataset.srcM; });
   };
   const aabn = () => { if (maaHente) return; maaHente = true; venter.forEach(hent); venter.clear(); opgrader(); };
   // Efter load og først når fotoet er afkodet og tegnet (to frames), ellers kan de nå at konkurrere med den første visning
@@ -694,22 +692,10 @@
     return `matrix3d(${a / bw},${d / bw},0,${g / bw},${b / bh},${e / bh},0,${h / bh},0,0,1,0,${x0},${y0},0,1)`;
   }
 
-  // Højden af produktteksten med hvert af de fire punkter foldet ud; den højeste bestemmer, hvor panelet starter
-  function hoejesteTekst() {
-    const foer = punkter.findIndex((li) => li.classList.contains("aktiv"));
-    let maks = 0;
-    punkter.forEach((_, i) => {
-      punkter.forEach((li, j) => li.classList.toggle("aktiv", i === j));
-      maks = Math.max(maks, produkt.offsetHeight);
-    });
-    punkter.forEach((li, j) => li.classList.toggle("aktiv", j === foer));
-    return maks;
-  }
-
   let L;
   function maal() {
     const vw = scene.clientWidth, vh = innerHeight, mobil = vw < 900;
-    hent(mobil ? lagM : lagD);
+    hent(lagD);
     // Fotoet dækker scenen. Er det bredere end skærmen (mobil), centreres det om laptoppen.
     const s = Math.max(vw / FOTO.w, vh / FOTO.h);
     const w = FOTO.w * s, h = FOTO.h * s;
@@ -735,7 +721,8 @@
       // Teksten øverst, panelet under den højeste af de fire tekstblokke; på tablets midtstillet og ikke for bredt
       tekstW = Math.min(vw - 40, 640); tekstX = Math.round((vw - tekstW) / 2); tekstY = navH + 14;
       produkt.style.width = tekstW + "px";
-      const py = tekstY + hoejesteTekst() + 20;
+      const h1 = tekst.querySelector("h1");
+      const py = tekst.offsetTop + h1.offsetTop + h1.offsetHeight + 18;
       const pw = Math.min(vw - 32, 520);
       // Aldrig højere end app-billedet, så menulinjen i bunden af appen ikke står midt i panelet med tom flade under
       panel = { x: Math.round((vw - pw) / 2), y: py, w: pw, h: Math.min(vh - py + 60, pw * APP.m.h / APP.m.w) };
@@ -760,53 +747,54 @@
     produkt.style.width = tekstW + "px";
   }
 
-  // Telefonen (30. dec 2026, Othman: zoomen, hvor computeren blev til en telefon, var grim, og der skete for meget):
-  // ingen zoom og intet formskifte. Fotoet kommer lidt nærmere og fader ud med computerens skærm; bagefter kommer listen
-  // i telefonformat op under én fast overskrift, og kun listen ændrer sig, mens man ruller.
+  // Telefonen (30. dec 2026, Othman: toppen og listen skal hænge sammen): man zoomer ind i computerens skærm, til
+  // listens kolonne (KOL, i lærredets pixel) fylder telefonens bredde. Ét billede hele vejen, ingen formskifte;
+  // resten af skærmen glider ud over kanterne. Overskriften står fast, og kun listen ændrer sig.
+  const KOL = { x: 328, w: 390, y: 0 };
   function tegnMobil(p) {
     const { C, hj, ox, oy, sw, sh, panel } = L;
-    const vaek = glid(.25, .55, p), ind = glid(.6, .95, p);
-    const zk = 1 + .08 * glid(0, .55, p);
-    const flytM = (pt) => [C[0] + zk * (pt[0] - C[0]), C[1] + zk * (pt[1] - C[1])];
-    const T = flytM([ox, oy]);
-    foto.style.transform = `translate(${T[0]}px,${T[1]}px) scale(${zk})`;
-    foto.style.opacity = 1 - vaek;
-    const fmtD = APP.d.w / APP.d.h, fmtM = APP.m.w / APP.m.h;
-    let kvad, bw, bh;
-    if (p < .6) {
-      // Computerens skærm på fotoet, med listen i computerformat
-      kvad = hj.map(flytM); bw = sw * zk; bh = sh * zk;
-      const wD = Math.max(bw, bh * fmtD);
-      lagD.style.cssText = `width:${wD}px;height:${wD / fmtD}px`;
-      lagD.style.opacity = 1; lagM.style.opacity = 0;
-      skaerm.style.opacity = 1 - vaek;
-      skaerm.style.borderRadius = "3px"; skaerm.style.boxShadow = "none";
-    } else {
-      const y = 40 * (1 - ind);
-      kvad = hjoerner(panel.x, panel.y + y, panel.w, panel.h); bw = panel.w; bh = panel.h;
-      lagM.style.cssText = `width:${panel.w}px;height:${panel.w / fmtM}px`;
-      lagD.style.opacity = 0; lagM.style.opacity = 1;
-      skaerm.style.opacity = ind;
-      skaerm.style.borderRadius = "18px";
-      skaerm.style.boxShadow = "0 0 0 1px rgba(22,20,29,.06), 0 30px 80px -30px rgba(22,20,29,.3)";
-    }
+    const k1 = panel.w / KOL.w;
+    const tw = APP.d.w * k1, th = APP.d.h * k1;
+    const mal = hjoerner(panel.x - KOL.x * k1, panel.y - KOL.y * k1, tw, th), V = midt(mal);
+    const kSlut = Math.max(tw / sw, th / sh);
+    const e = fart(p), k = Math.pow(kSlut, e);
+    const m = [(V[0] - C[0]) * e, (V[1] - C[1]) * e];
+    const flyt = (pt) => [C[0] + k * (pt[0] - C[0]) + m[0], C[1] + k * (pt[1] - C[1]) + m[1]];
+    const T = flyt([ox, oy]);
+    foto.style.transform = `translate(${T[0]}px,${T[1]}px) scale(${k})`;
+    foto.style.opacity = 1 - glid(.75, .97, p);
+    const f = glid(.6, 1, p);
+    const kvad = hj.map((pt, i) => { const z = flyt(pt); return [lerp(z[0], mal[i][0], f), lerp(z[1], mal[i][1], f)]; });
+    const bw = lerp(sw * k, tw, f), bh = lerp(sh * k, th, f);
+    const fmtD = APP.d.w / APP.d.h, wD = Math.max(bw, bh * fmtD);
+    lagD.style.cssText = `width:${wD}px;height:${wD / fmtD}px`;
+    lagD.style.opacity = 1; lagM.style.opacity = 0;
+    skaerm.style.opacity = "";
+    skaerm.style.borderRadius = lerp(3, 0, f) + "px";
+    skaerm.style.boxShadow = "none";
     skaerm.style.width = bw + "px";
     skaerm.style.height = bh + "px";
     skaerm.style.transform = matrix3d(kvad, bw, bh);
+    // Overskriften bliver stående; kun teksten og knapperne under den glider væk, og listen kommer op under den
     const ud = glid(0, .3, p);
-    tekst.style.opacity = sloer.style.opacity = 1 - ud;
-    tekst.style.transform = `translateY(${-24 * ud}px)`;
-    tekst.style.visibility = ud >= 1 ? "hidden" : "visible";
-    produkt.style.opacity = ind;
-    produkt.style.transform = `translateY(${16 * (1 - ind)}px)`;
-    produkt.style.visibility = ind > 0 ? "visible" : "hidden";
+    sloer.style.opacity = 1 - glid(.6, .97, p);
+    tekst.style.opacity = ""; tekst.style.transform = ""; tekst.style.visibility = "visible";
+    for (const el of underH1) {
+      el.style.opacity = 1 - ud;
+      el.style.transform = `translateY(${-12 * ud}px)`;
+      el.style.visibility = ud >= 1 ? "hidden" : "visible";
+    }
+    produkt.style.opacity = 0;
+    produkt.style.visibility = "hidden";
     produkt.style.pointerEvents = "none";
   }
+  const underH1 = [tekst.querySelector(".ingress"), tekst.querySelector(".knapper")];
 
   function tegn(s) {
     const { C, V, hj, mal, ox, oy, sw, sh, tw, th, kSlut, mobil, sc, panel, panelHj } = L;
     const p = klem(s / ZOOM), q = blod(klem((s - ZOOM) / OVER));
     if (mobil) tegnMobil(p); else {
+    for (const el of underH1) el.style.cssText = "";
 
     // 1. Zoom fra foto ind i skærmen
     const e = fart(p);

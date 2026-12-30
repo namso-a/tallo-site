@@ -80,7 +80,7 @@ def strukturerede_data():
 # Forsidens største billeder hentes før skrifttypen og CSS'en: fotoet ses først overalt, app-billedet er det største på computer (LCP, 8. nov 2026)
 FORRANG_FORSIDE = """
 <link rel="preload" as="image" href="/billeder/top-foto.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp" fetchpriority="high" media="(min-width: 768px)">"""
+<link rel="preload" as="image" href="/billeder/arbejde-0-2x.webp" fetchpriority="high" media="(min-width: 900px)">"""
 
 
 # Mohammeds nummer (Othman 8. nov 2026): han tager den første snak
